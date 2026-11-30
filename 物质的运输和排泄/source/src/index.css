@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #F8FAFC;
+    --bg-card: #FFFFFF;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --color-artery: #E11D48;
+    --color-vein: #2563EB;
+    --color-lymph: #0D9488;
+    --color-excretion: #D97706;
+    --color-xylem: #0284C7;
+    --color-phloem: #16A34A;
+  }
+
+  html {
+    font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    scroll-behavior: smooth;
+    background-color: #F8FAFC;
+    color: #0F172A;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-size: 18px;
+  }
+}
+
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes flowDashReverse {
+  to {
+    stroke-dashoffset: 48;
+  }
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.06);
+  }
+  30% {
+    transform: scale(0.98);
+  }
+  45% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.75;
+    filter: drop-shadow(0 0 6px currentColor);
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 14px currentColor);
+  }
+}
+
+@keyframes riseUp {
+  0% {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-28px);
+    opacity: 0;
+  }
+}
+
+@keyframes leafFall {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate(12px, 24px) rotate(18deg);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-6px, 54px) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+@keyframes stepFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-flow {
+  stroke-dasharray: 10 14;
+  animation: flowDash 1.4s linear infinite;
+}
+
+.animate-flow-slow {
+  stroke-dasharray: 8 16;
+  animation: flowDash 2.2s linear infinite;
+}
+
+.animate-flow-reverse {
+  stroke-dasharray: 10 14;
+  animation: flowDashReverse 1.6s linear infinite;
+}
+
+.animate-heartbeat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heartbeat 1.15s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 1.8s ease-in-out infinite;
+}
+
+.animate-rise {
+  animation: riseUp 2.2s ease-in-out infinite;
+}
+
+.animate-leaf-fall {
+  animation: leafFall 2.8s ease-in infinite;
+}
+
+@keyframes organGlow {
+  0%, 100% {
+    opacity: 0.72;
+    filter: drop-shadow(0 0 6px currentColor);
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 18px currentColor);
+  }
+}
+
+.animate-organ-glow {
+  animation: organGlow 1.6s ease-in-out infinite;
+}
+
+.animate-step-in {
+  animation: stepFadeIn 0.35s ease-out both;
+}
