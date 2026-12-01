@@ -3,6 +3,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronsDown,
+  Hand,
   Home,
   Languages,
   MonitorPlay,
@@ -39,7 +40,7 @@ export const TopBar: React.FC<TopBarProps> = ({
     expandAll,
     resetSteps,
   } = usePresentation();
-  const { lang, toggleLang, t } = useLanguage();
+  const { lang, toggleLang, t, translationFinger, toggleTranslationFinger } = useLanguage();
 
   const isAllExpanded = currentStep >= totalSteps;
 
@@ -124,10 +125,30 @@ export const TopBar: React.FC<TopBarProps> = ({
           )}
         </nav>
 
-        {/* Right: Language Toggle, Presentation Mode & Step Controls */}
+        {/* Right: Language Toggle, Translation Finger, Presentation Mode & Step Controls */}
         <div className="flex flex-wrap items-center gap-2.5">
+          {lang === 'en' && (
+            <button
+              type="button"
+              data-translation-finger-ignore="true"
+              onClick={toggleTranslationFinger}
+              className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-base font-bold transition border ${
+                translationFinger
+                  ? 'border-amber-400 bg-amber-50 text-amber-800 shadow-xs ring-2 ring-amber-200'
+                  : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100 shadow-xs'
+              }`}
+              title="Hover over any English word or phrase for 0.8s (or tap on touchscreens) to see Chinese translation & pronunciation"
+            >
+              <Hand className="h-5 w-5" />
+              <span>
+                Finger Translate: {translationFinger ? 'ON' : 'OFF'}
+              </span>
+            </button>
+          )}
+
           <button
             type="button"
+            data-translation-finger-ignore="true"
             onClick={toggleLang}
             className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-base font-bold transition border ${
               lang === 'en'

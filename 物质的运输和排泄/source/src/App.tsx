@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { PresentationProvider } from './context/PresentationContext';
 import { LanguageProvider } from './context/LanguageContext';
 import { TopBar } from './components/TopBar';
+import { TranslationFinger } from './components/TranslationFinger';
 import { HomeView } from './components/HomeView';
 import { HumanView } from './components/HumanView';
 import { PlantView } from './components/PlantView';
@@ -54,6 +55,8 @@ function AppContent() {
       {page === 'plant' && (
         <PlantView subView={plantSub} onChangeSubView={navigatePlant} />
       )}
+
+      <TranslationFinger />
     </div>
   );
 }

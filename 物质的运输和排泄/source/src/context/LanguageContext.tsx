@@ -13,15 +13,30 @@ interface LanguageContextType {
   toggleLang: () => void;
   t: (zh: string, en: string) => string;
   pick: <T>(obj: { zh: T; en: T }) => T;
+  translationFinger: boolean;
+  setTranslationFinger: (enabled: boolean) => void;
+  toggleTranslationFinger: () => void;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [lang, setLang] = useState<Language>('zh');
+  const [lang, setLangState] = useState<Language>('zh');
+  const [translationFinger, setTranslationFinger] = useState<boolean>(false);
+
+  const setLang = (next: Language) => {
+    setLangState(next);
+    if (next === 'zh') {
+      setTranslationFinger(false);
+    }
+  };
 
   const toggleLang = () => {
-    setLang((prev) => (prev === 'zh' ? 'en' : 'zh'));
+    setLang(lang === 'zh' ? 'en' : 'zh');
+  };
+
+  const toggleTranslationFinger = () => {
+    setTranslationFinger((prev) => !prev);
   };
 
   useEffect(() => {
@@ -32,11 +47,33 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         : 'Transport & Excretion · SPM Bilingual Science';
   }, [lang]);
 
+  useEffect(() => {
+    if (lang === 'en' && translationFinger) {
+      document.body.classList.add('translation-finger-active');
+    } else {
+      document.body.classList.remove('translation-finger-active');
+    }
+    return () => {
+      document.body.classList.remove('translation-finger-active');
+    };
+  }, [lang, translationFinger]);
+
   const t = (zh: string, en: string) => (lang === 'zh' ? zh : en);
   const pick = <T,>(obj: { zh: T; en: T }): T => (lang === 'zh' ? obj.zh : obj.en);
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, toggleLang, t, pick }}>
+    <LanguageContext.Provider
+      value={{
+        lang,
+        setLang,
+        toggleLang,
+        t,
+        pick,
+        translationFinger,
+        setTranslationFinger,
+        toggleTranslationFinger,
+      }}
+    >
       {children}
     </LanguageContext.Provider>
   );
