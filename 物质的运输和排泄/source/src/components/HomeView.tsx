@@ -411,7 +411,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectHuman, onSelectPlant
               </div>
 
               {/* High-res SynCardia Artificial Heart Illustration + Transparent Interactive SVG Overlay */}
-              <div className="relative aspect-square w-full max-w-[420px] mx-auto overflow-hidden rounded-xl border border-slate-200 bg-white">
+              <div className="relative aspect-square w-full max-w-[480px] mx-auto overflow-hidden rounded-xl border border-slate-200 bg-white">
                 <img
                   src="./images/artificial-heart.png"
                   alt={t('SynCardia 全人工心脏解剖与结构图', 'SynCardia Total Artificial Heart diagram')}
@@ -455,31 +455,31 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectHuman, onSelectPlant
                   ))}
 
                   {/* Top Vessel Reference Badges */}
-                  <rect x="16" y="42" width={lang === 'zh' ? 210 : 255} height="40" rx="10" fill="#2563EB" fillOpacity="0.92" />
+                  <rect x="12" y="38" width={lang === 'zh' ? 268 : 344} height="48" rx="12" fill="#2563EB" fillOpacity="0.94" />
                   <text
-                    x={lang === 'zh' ? 121 : 143}
-                    y="69"
+                    x={lang === 'zh' ? 146 : 184}
+                    y="71"
                     textAnchor="middle"
                     fill="#FFFFFF"
-                    fontSize={lang === 'zh' ? 20 : 17}
+                    fontSize={lang === 'zh' ? 28 : 26}
                     fontWeight="bold"
                   >
                     {t('上腔静脉 / 右心房', 'Vena Cava / Right Atrium')}
                   </text>
-                  <line x1={lang === 'zh' ? 226 : 271} y1="62" x2="295" y2="85" stroke="#2563EB" strokeWidth="3" />
+                  <line x1={lang === 'zh' ? 280 : 356} y1="62" x2="380" y2="88" stroke="#2563EB" strokeWidth="3" />
 
-                  <rect x={lang === 'zh' ? 742 : 708} y="42" width={lang === 'zh' ? 242 : 276} height="40" rx="10" fill="#E11D48" fillOpacity="0.92" />
+                  <rect x={lang === 'zh' ? 706 : 636} y="38" width={lang === 'zh' ? 282 : 352} height="48" rx="12" fill="#E11D48" fillOpacity="0.94" />
                   <text
-                    x={lang === 'zh' ? 863 : 846}
-                    y="69"
+                    x={lang === 'zh' ? 847 : 812}
+                    y="71"
                     textAnchor="middle"
                     fill="#FFFFFF"
-                    fontSize={lang === 'zh' ? 20 : 17}
+                    fontSize={lang === 'zh' ? 28 : 26}
                     fontWeight="bold"
                   >
                     {t('主动脉弓与肺动脉', 'Aorta & Pulmonary Artery')}
                   </text>
-                  <line x1={lang === 'zh' ? 742 : 708} y1="62" x2="670" y2="115" stroke="#E11D48" strokeWidth="3" />
+                  <line x1={lang === 'zh' ? 706 : 636} y1="62" x2="610" y2="115" stroke="#E11D48" strokeWidth="3" />
 
                   {/* Ventricles Hotspots (Left-side Right Ventricle, Right-side Left Ventricle) */}
                   <g onClick={() => setSelectedPart('ventricles')} className="cursor-pointer">
@@ -507,31 +507,31 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectHuman, onSelectPlant
                       className={selectedPart === 'ventricles' ? 'animate-organ-glow' : ''}
                       style={{ color: '#E11D48' }}
                     />
-                    <rect x="14" y="382" width={lang === 'zh' ? 175 : 210} height="42" rx="10" fill="#2563EB" />
+                    <rect x="12" y="378" width={lang === 'zh' ? 200 : 244} height="48" rx="12" fill="#2563EB" />
                     <text
-                      x={lang === 'zh' ? 101 : 119}
-                      y="410"
+                      x={lang === 'zh' ? 112 : 134}
+                      y="411"
                       textAnchor="middle"
                       fill="#FFFFFF"
-                      fontSize={lang === 'zh' ? 21 : 17}
+                      fontSize={lang === 'zh' ? 28 : 26}
                       fontWeight="bold"
                     >
                       {t('右人工心室', 'Right Ventricle')}
                     </text>
-                    <line x1="145" y1="424" x2="215" y2="480" stroke="#2563EB" strokeWidth="3.5" />
+                    <line x1="145" y1="426" x2="215" y2="480" stroke="#2563EB" strokeWidth="3.5" />
 
-                    <rect x={lang === 'zh' ? 812 : 776} y="382" width={lang === 'zh' ? 174 : 210} height="42" rx="10" fill="#E11D48" />
+                    <rect x={lang === 'zh' ? 788 : 756} y="378" width={lang === 'zh' ? 200 : 232} height="48" rx="12" fill="#E11D48" />
                     <text
-                      x={lang === 'zh' ? 899 : 881}
-                      y="410"
+                      x={lang === 'zh' ? 888 : 872}
+                      y="411"
                       textAnchor="middle"
                       fill="#FFFFFF"
-                      fontSize={lang === 'zh' ? 21 : 17}
+                      fontSize={lang === 'zh' ? 28 : 26}
                       fontWeight="bold"
                     >
                       {t('左人工心室', 'Left Ventricle')}
                     </text>
-                    <line x1="855" y1="424" x2="800" y2="480" stroke="#E11D48" strokeWidth="3.5" />
+                    <line x1="855" y1="426" x2="800" y2="480" stroke="#E11D48" strokeWidth="3.5" />
                   </g>
 
                   {/* Diaphragm & Air Chamber Transparent Front Domes */}
@@ -562,8 +562,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectHuman, onSelectPlant
                     />
                     {selectedPart === 'diaphragm' && (
                       <>
-                        <rect x="315" y="758" width="370" height="42" rx="10" fill="#0369A1" />
-                        <text x="500" y="786" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 20 : 18} fontWeight="bold">
+                        <rect x="276" y="754" width="448" height="50" rx="12" fill="#0369A1" />
+                        <text x="500" y="788" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 28 : 26} fontWeight="bold">
                           {t('透明前盖内柔性隔膜', 'Flexible Internal Diaphragms')}
                         </text>
                       </>
@@ -592,8 +592,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectHuman, onSelectPlant
                     ))}
                     {selectedPart === 'valves' && (
                       <>
-                        <rect x="260" y="14" width="480" height="42" rx="10" fill="#D97706" />
-                        <text x="500" y="42" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 20 : 18} fontWeight="bold">
+                        <rect x="210" y="10" width="580" height="50" rx="12" fill="#D97706" />
+                        <text x="500" y="44" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 28 : 26} fontWeight="bold">
                           {t('交叉人工血管内含 4 个机械瓣膜', '4 Unidirectional Mechanical Valves')}
                         </text>
                       </>
@@ -605,16 +605,16 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectHuman, onSelectPlant
                     <line x1="310" y1="922" x2="365" y2="950" stroke="#0284C7" strokeWidth="4" strokeDasharray="6 4" />
                     <line x1="690" y1="918" x2="635" y2="950" stroke="#0284C7" strokeWidth="4" strokeDasharray="6 4" />
                     <rect
-                      x="220"
-                      y="936"
-                      width="560"
-                      height="52"
+                      x="140"
+                      y="932"
+                      width="720"
+                      height="56"
                       rx="14"
                       fill="#0F172A"
                       stroke={selectedPart === 'driver' ? '#38BDF8' : '#334155'}
                       strokeWidth="4"
                     />
-                    <text x="500" y="968" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 21 : 18} fontWeight="bold">
+                    <text x="500" y="970" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 28 : 26} fontWeight="bold">
                       {lang === 'zh'
                         ? `接体外气动泵（${heartMode === 'rest' ? '固定 75 次/分' : '运动加速 125 次/分'}）`
                         : `External Pneumatic Driver (${heartMode === 'rest' ? 'Rest: 75 bpm' : 'Exercise: 125 bpm'})`}

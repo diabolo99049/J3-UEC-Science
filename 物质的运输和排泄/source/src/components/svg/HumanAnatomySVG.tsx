@@ -179,9 +179,9 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
                   style={{ color: '#E11D48' }}
                 />
                 {isHeartFocus && (
-                  <g transform="translate(572, 260)">
-                    <rect width={lang === 'zh' ? 128 : 158} height="36" rx="10" fill="#E11D48" />
-                    <text x={lang === 'zh' ? 64 : 79} y="23" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 18 : 16} fontWeight="bold">
+                  <g transform="translate(568, 252)">
+                    <rect width={lang === 'zh' ? 206 : 210} height="46" rx="12" fill="#E11D48" />
+                    <text x={lang === 'zh' ? 103 : 105} y="31" textAnchor="middle" fill="#FFFFFF" fontSize="26" fontWeight="bold">
                       {t('心脏（动力源）', 'Heart (Pump)')}
                     </text>
                   </g>
@@ -214,8 +214,8 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
                     style={{ color: '#E11D48' }}
                   />
                   <line x1="466" y1="185" x2="368" y2="170" stroke="#E11D48" strokeWidth="3" />
-                  <rect x="200" y="150" width="168" height="36" rx="10" fill="#BE123C" />
-                  <text x="284" y="174" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 17 : 15} fontWeight="bold">
+                  <rect x="148" y="146" width="220" height="46" rx="12" fill="#BE123C" />
+                  <text x="258" y="177" textAnchor="middle" fill="#FFFFFF" fontSize="26" fontWeight="bold">
                     {t('颈部脉搏点', 'Carotid Pulse')}
                   </text>
 
@@ -232,8 +232,8 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
                     style={{ color: '#E11D48' }}
                   />
                   <line x1="330" y1="488" x2="255" y2="488" stroke="#E11D48" strokeWidth="3" />
-                  <rect x="88" y="470" width="167" height="36" rx="10" fill="#BE123C" />
-                  <text x="171" y="494" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 17 : 15} fontWeight="bold">
+                  <rect x="36" y="466" width="218" height="46" rx="12" fill="#BE123C" />
+                  <text x="145" y="497" textAnchor="middle" fill="#FFFFFF" fontSize="26" fontWeight="bold">
                     {t('手腕脉搏点', 'Radial Pulse')}
                   </text>
                 </g>
@@ -296,10 +296,10 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
                 />
                 {isThoracicDuct && (
                   <g>
-                    <line x1="548" y1="210" x2="618" y2="178" stroke="#0F766E" strokeWidth="3" />
-                    <rect x="618" y="156" width={lang === 'zh' ? 218 : 285} height="40" rx="10" fill="#0F766E" />
-                    <text x={lang === 'zh' ? 727 : 760} y="182" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 17 : 15} fontWeight="bold">
-                      {t('胸导管 → 锁骨下静脉', 'Thoracic Duct → Subclavian Vein')}
+                    <line x1="548" y1="210" x2={lang === 'zh' ? 604 : 566} y2="178" stroke="#0F766E" strokeWidth="3" />
+                    <rect x={lang === 'zh' ? 604 : 566} y="150" width={lang === 'zh' ? 300 : 422} height="48" rx="12" fill="#0F766E" />
+                    <text x={lang === 'zh' ? 754 : 777} y="182" textAnchor="middle" fill="#FFFFFF" fontSize="26" fontWeight="bold">
+                      {t('胸导管 → 锁骨下静脉', 'Thoracic Duct → Subclavian')}
                     </text>
                   </g>
                 )}
@@ -339,8 +339,8 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
                 {(isLymphOrgans || compact) && (
                   <>
                     <line x1="570" y1="356" x2="646" y2="356" stroke="#0F766E" strokeWidth="2.5" />
-                    <rect x="646" y="338" width={lang === 'zh' ? 84 : 104} height="34" rx="8" fill="#0F766E" />
-                    <text x={lang === 'zh' ? 688 : 698} y="361" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 17 : 16} fontWeight="bold">
+                    <rect x="646" y="334" width={lang === 'zh' ? 110 : 136} height="46" rx="10" fill="#0F766E" />
+                    <text x={lang === 'zh' ? 701 : 714} y="365" textAnchor="middle" fill="#FFFFFF" fontSize="26" fontWeight="bold">
                       {t('脾脏', 'Spleen')}
                     </text>
                   </>
@@ -348,8 +348,8 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
                 {isLymphOrgans && (
                   <>
                     <line x1="530" y1="144" x2="640" y2="122" stroke="#0F766E" strokeWidth="2.5" />
-                    <rect x="640" y="104" width={lang === 'zh' ? 102 : 112} height="34" rx="8" fill="#0F766E" />
-                    <text x={lang === 'zh' ? 691 : 696} y="127" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 17 : 16} fontWeight="bold">
+                    <rect x="640" y="98" width={lang === 'zh' ? 130 : 142} height="46" rx="10" fill="#0F766E" />
+                    <text x={lang === 'zh' ? 705 : 711} y="129" textAnchor="middle" fill="#FFFFFF" fontSize="26" fontWeight="bold">
                       {t('扁桃体', 'Tonsils')}
                     </text>
                   </>
@@ -383,9 +383,9 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
                 />
                 {isLungsFocus && (
                   <>
-                    <line x1="582" y1="255" x2="646" y2="232" stroke="#B45309" strokeWidth="2.5" />
-                    <rect x="646" y="212" width={lang === 'zh' ? 194 : 255} height="38" rx="10" fill="#B45309" />
-                    <text x={lang === 'zh' ? 743 : 773} y="237" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 17 : 15} fontWeight="bold">
+                    <line x1="582" y1="255" x2={lang === 'zh' ? 630 : 596} y2="232" stroke="#B45309" strokeWidth="2.5" />
+                    <rect x={lang === 'zh' ? 630 : 596} y="206" width={lang === 'zh' ? 286 : 390} height="48" rx="12" fill="#B45309" />
+                    <text x={lang === 'zh' ? 773 : 791} y="238" textAnchor="middle" fill="#FFFFFF" fontSize="26" fontWeight="bold">
                       {t('肺：排 CO₂ 与水蒸气', 'Lungs: CO₂ & Water Vapour')}
                     </text>
                   </>
@@ -414,8 +414,8 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
                 {(isLiverFocus || compact) && (
                   <>
                     <line x1="426" y1="362" x2="352" y2="352" stroke="#92400E" strokeWidth="2.5" />
-                    <rect x={lang === 'zh' ? 206 : 162} y="334" width={lang === 'zh' ? 146 : 190} height="34" rx="8" fill="#92400E" />
-                    <text x={lang === 'zh' ? 279 : 257} y="357" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 17 : 15} fontWeight="bold">
+                    <rect x={lang === 'zh' ? 168 : 66} y="328" width={lang === 'zh' ? 184 : 286} height="46" rx="10" fill="#92400E" />
+                    <text x={lang === 'zh' ? 260 : 209} y="359" textAnchor="middle" fill="#FFFFFF" fontSize="26" fontWeight="bold">
                       {t('肝脏与胆囊', 'Liver & Gall Bladder')}
                     </text>
                   </>
@@ -471,9 +471,9 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
                         </circle>
                       </g>
                     ))}
-                    <line x1="564" y1="490" x2="642" y2="490" stroke="#B45309" strokeWidth="2.5" />
-                    <rect x="642" y="470" width={lang === 'zh' ? 212 : 265} height="38" rx="10" fill="#B45309" />
-                    <text x={lang === 'zh' ? 748 : 774} y="495" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 16 : 15} fontWeight="bold">
+                    <line x1="564" y1="490" x2={lang === 'zh' ? 620 : 590} y2="490" stroke="#B45309" strokeWidth="2.5" />
+                    <rect x={lang === 'zh' ? 620 : 590} y="464" width={lang === 'zh' ? 308 : 396} height="48" rx="12" fill="#B45309" />
+                    <text x={lang === 'zh' ? 774 : 788} y="496" textAnchor="middle" fill="#FFFFFF" fontSize="26" fontWeight="bold">
                       {t('肾脏 → 输尿管 → 膀胱', 'Kidneys → Ureters → Bladder')}
                     </text>
                   </>
@@ -500,8 +500,8 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
                   style={{ color: '#D97706' }}
                 />
                 <line x1="370" y1="312" x2="296" y2="290" stroke="#B45309" strokeWidth="2.5" />
-                <rect x={lang === 'zh' ? 160 : 124} y="272" width={lang === 'zh' ? 136 : 172} height="34" rx="8" fill="#B45309" />
-                <text x={lang === 'zh' ? 228 : 210} y="295" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 17 : 15} fontWeight="bold">
+                <rect x={lang === 'zh' ? 114 : 34} y="266" width={lang === 'zh' ? 182 : 262} height="46" rx="10" fill="#B45309" />
+                <text x={lang === 'zh' ? 205 : 165} y="297" textAnchor="middle" fill="#FFFFFF" fontSize="26" fontWeight="bold">
                   {t('皮肤汗腺', 'Skin Sweat Glands')}
                 </text>
               </g>

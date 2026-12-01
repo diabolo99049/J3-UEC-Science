@@ -71,14 +71,14 @@ export const PlantAnatomySVG: React.FC<PlantAnatomySVGProps> = ({
           </defs>
 
           {/* Top-left Semantic Legend */}
-          <g transform="translate(24, 24)">
-            <rect width={lang === 'zh' ? 295 : 388} height="92" rx="16" fill="#FFFFFF" fillOpacity="0.94" stroke="#CBD5E1" strokeWidth="2" />
-            <line x1="22" y1="32" x2="66" y2="32" stroke="#0284C7" strokeWidth="8" strokeLinecap="round" />
-            <text x="82" y="39" fill="#0F172A" fontSize={lang === 'zh' ? 22 : 17} fontWeight="bold">
+          <g transform="translate(20, 20)">
+            <rect width={lang === 'zh' ? 356 : 458} height="104" rx="16" fill="#FFFFFF" fillOpacity="0.95" stroke="#CBD5E1" strokeWidth="2" />
+            <line x1="22" y1="36" x2="66" y2="36" stroke="#0284C7" strokeWidth="8" strokeLinecap="round" />
+            <text x="80" y="44" fill="#0F172A" fontSize="26" fontWeight="bold">
               {t('木质部（水/矿物质↑）', 'Xylem (Water & Minerals ↑)')}
             </text>
-            <line x1="22" y1="68" x2="66" y2="68" stroke="#16A34A" strokeWidth="8" strokeLinecap="round" />
-            <text x="82" y="75" fill="#0F172A" fontSize={lang === 'zh' ? 22 : 17} fontWeight="bold">
+            <line x1="22" y1="78" x2="66" y2="78" stroke="#16A34A" strokeWidth="8" strokeLinecap="round" />
+            <text x="80" y="86" fill="#0F172A" fontSize="26" fontWeight="bold">
               {t('韧皮部（养分双向↕）', 'Phloem (Organic Nutrients ↕)')}
             </text>
           </g>
@@ -176,9 +176,9 @@ export const PlantAnatomySVG: React.FC<PlantAnatomySVGProps> = ({
                   <circle cx="790" cy="210" r="6" fill="#38BDF8" />
                   <path d="M 775 250 L 775 168" stroke="#0284C7" strokeWidth="5" strokeLinecap="round" />
                 </g>
-                <rect x={lang === 'zh' ? 652 : 624} y="102" width={lang === 'zh' ? 290 : 346} height="44" rx="12" fill="#0284C7" />
-                <text x={lang === 'zh' ? 797 : 797} y="131" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 20 : 17} fontWeight="bold">
-                  {t('气孔：蒸腾拉力 / 气体交换', 'Stomata: Transpiration / Gas Exchange')}
+                <rect x={lang === 'zh' ? 604 : 506} y="96" width={lang === 'zh' ? 372 : 476} height="50" rx="12" fill="#0284C7" />
+                <text x={lang === 'zh' ? 790 : 744} y="130" textAnchor="middle" fill="#FFFFFF" fontSize="26" fontWeight="bold">
+                  {t('气孔：蒸腾拉力 / 气体交换', 'Stomata: Transpiration / Gas')}
                 </text>
               </g>
             )}
@@ -215,9 +215,9 @@ export const PlantAnatomySVG: React.FC<PlantAnatomySVGProps> = ({
             {showLenticel && (
               <g>
                 <ellipse cx="548" cy="545" rx="10" ry="18" fill="#F59E0B" stroke="#FFFFFF" strokeWidth="3" />
-                <line x1="562" y1="545" x2="646" y2="545" stroke="#16A34A" strokeWidth="3.5" />
-                <rect x="646" y="523" width={lang === 'zh' ? 240 : 285} height="44" rx="12" fill="#16A34A" />
-                <text x={lang === 'zh' ? 766 : 788} y="552" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 20 : 17} fontWeight="bold">
+                <line x1="562" y1="545" x2={lang === 'zh' ? 632 : 596} y2="545" stroke="#16A34A" strokeWidth="3.5" />
+                <rect x={lang === 'zh' ? 632 : 596} y="520" width={lang === 'zh' ? 336 : 386} height="50" rx="12" fill="#16A34A" />
+                <text x={lang === 'zh' ? 800 : 789} y="554" textAnchor="middle" fill="#FFFFFF" fontSize="26" fontWeight="bold">
                   {t('皮孔（茎表皮气体交换）', 'Lenticels (Stem Gas Exchange)')}
                 </text>
               </g>
@@ -251,9 +251,9 @@ export const PlantAnatomySVG: React.FC<PlantAnatomySVGProps> = ({
             />
             {showRootHighlight && (
               <g>
-                <rect x={lang === 'zh' ? 655 : 620} y="720" width={lang === 'zh' ? 295 : 340} height="44" rx="12" fill="#0369A1" />
-                <text x={lang === 'zh' ? 802 : 790} y="749" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 20 : 17} fontWeight="bold">
-                  {t('根毛渗透吸水 → 产生根压', 'Root Hairs: Osmosis → Root Pressure')}
+                <rect x={lang === 'zh' ? 600 : 514} y="714" width={lang === 'zh' ? 376 : 470} height="50" rx="12" fill="#0369A1" />
+                <text x={lang === 'zh' ? 788 : 749} y="748" textAnchor="middle" fill="#FFFFFF" fontSize="26" fontWeight="bold">
+                  {t('根毛渗透吸水 → 产生根压', 'Root Hairs: Osmosis → Pressure')}
                 </text>
               </g>
             )}
@@ -270,8 +270,8 @@ export const PlantAnatomySVG: React.FC<PlantAnatomySVGProps> = ({
                   strokeWidth="4"
                 />
               </g>
-              <rect x="24" y="600" width={lang === 'zh' ? 290 : 340} height="44" rx="12" fill="#B45309" />
-              <text x={lang === 'zh' ? 169 : 194} y="629" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 20 : 16} fontWeight="bold">
+              <rect x="18" y="596" width={lang === 'zh' ? 372 : 444} height="50" rx="12" fill="#B45309" />
+              <text x={lang === 'zh' ? 204 : 240} y="630" textAnchor="middle" fill="#FFFFFF" fontSize="26" fontWeight="bold">
                 {t('落叶 / 树皮带走草酸盐结晶', 'Shedding Leaves Removes Crystals')}
               </text>
             </g>
@@ -288,17 +288,17 @@ export const PlantAnatomySVG: React.FC<PlantAnatomySVGProps> = ({
                 className="animate-organ-glow"
                 style={{ color: '#D97706' }}
               />
-              <line x1="418" y1="556" x2="324" y2="556" stroke="#B45309" strokeWidth="3.5" />
-              <rect x="24" y="534" width={lang === 'zh' ? 300 : 300} height="44" rx="12" fill="#B45309" />
-              <text x="174" y="563" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 20 : 17} fontWeight="bold">
+              <line x1="418" y1="556" x2="380" y2="556" stroke="#B45309" strokeWidth="3.5" />
+              <rect x="18" y="530" width={lang === 'zh' ? 350 : 374} height="50" rx="12" fill="#B45309" />
+              <text x={lang === 'zh' ? 193 : 205} y="564" textAnchor="middle" fill="#FFFFFF" fontSize="26" fontWeight="bold">
                 {t('分泌树脂（桃胶）/ 乳汁', 'Secretion of Resin / Latex')}
               </text>
 
               {/* Root secretion into soil */}
               <circle cx="315" cy="835" r="12" fill="#16A34A" className="animate-organ-glow" style={{ color: '#16A34A' }} />
               <circle cx="675" cy="842" r="12" fill="#16A34A" className="animate-organ-glow" style={{ color: '#16A34A' }} />
-              <rect x={lang === 'zh' ? 650 : 620} y="874" width={lang === 'zh' ? 276 : 335} height="44" rx="12" fill="#15803D" />
-              <text x={lang === 'zh' ? 788 : 787} y="903" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 20 : 16} fontWeight="bold">
+              <rect x={lang === 'zh' ? 610 : 548} y="870" width={lang === 'zh' ? 356 : 434} height="50" rx="12" fill="#15803D" />
+              <text x={lang === 'zh' ? 788 : 765} y="904" textAnchor="middle" fill="#FFFFFF" fontSize="26" fontWeight="bold">
                 {t('根部分泌代谢物至土壤', 'Roots Secrete Wastes into Soil')}
               </text>
             </g>

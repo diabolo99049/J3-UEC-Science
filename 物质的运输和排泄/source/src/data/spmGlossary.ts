@@ -407,6 +407,22 @@ export const SPM_GLOSSARY: Record<string, string> = {
 
 const MAX_PHRASE_WORDS = 4;
 
+const COMMON_ENGLISH_STOPWORDS = new Set([
+  'the', 'and', 'for', 'are', 'but', 'not', 'you', 'all', 'can', 'her', 'was', 'one', 'our', 'out',
+  'has', 'had', 'have', 'been', 'were', 'will', 'with', 'this', 'that', 'from', 'they', 'them',
+  'their', 'there', 'these', 'those', 'then', 'than', 'when', 'where', 'which', 'what', 'who',
+  'whom', 'whose', 'why', 'how', 'into', 'onto', 'upon', 'over', 'under', 'above', 'below',
+  'about', 'after', 'before', 'during', 'through', 'between', 'among', 'within', 'without',
+  'also', 'only', 'just', 'very', 'more', 'most', 'some', 'such', 'each', 'every', 'both',
+  'other', 'another', 'many', 'much', 'few', 'same', 'own', 'does', 'did', 'doing', 'done',
+  'being', 'been', 'would', 'could', 'should', 'might', 'must', 'shall', 'may', 'while',
+  'because', 'since', 'until', 'unless', 'although', 'though', 'whether', 'either', 'neither',
+  'here', 'there', 'still', 'even', 'well', 'back', 'down', 'away', 'near', 'like', 'make',
+  'makes', 'made', 'take', 'takes', 'taken', 'give', 'gives', 'given', 'show', 'shows', 'shown',
+  'used', 'uses', 'using', 'called', 'known', 'click', 'view', 'hide', 'open', 'close', 'next',
+  'prev', 'step', 'steps', 'mode', 'turn', 'switch', 'toggle', 'expand', 'collapse', 'reset',
+]);
+
 /**
  * Given a text string and the character offset under the cursor,
  * extracts the hovered English word AND checks up to 4-word surrounding windows
@@ -418,7 +434,7 @@ export function extractTermAtOffset(
 ): { term: string; glossaryZh: string | null } | null {
   if (!text || offset < 0 || offset > text.length) return null;
 
-  const isWordChar = (ch: string) => /[A-Za-z0-9'-’]/.test(ch);
+  const isWordChar = (ch: string) => /[A-Za-z0-9'’-]/.test(ch);
 
   // Locate word boundaries around offset
   let start = offset;
@@ -436,7 +452,7 @@ export function extractTermAtOffset(
   if (!rawWord || !/[A-Za-z]{2,}/.test(rawWord)) return null;
 
   // Tokenize nearby English words to check multi-word SPM phrases covering rawWord
-  const tokenRegex = /[A-Za-z][A-Za-z'-’]*/g;
+  const tokenRegex = /[A-Za-z][A-Za-z'’-]*/g;
   const tokens: { word: string; start: number; end: number }[] = [];
   let m: RegExpExecArray | null;
   while ((m = tokenRegex.exec(text)) !== null) {
@@ -450,7 +466,7 @@ export function extractTermAtOffset(
       const maxI = Math.min(tokens.length - len, targetIdx);
       for (let i = minI; i <= maxI; i++) {
         const phraseTokens = tokens.slice(i, i + len);
-        // Ensure tokens are contiguous (separated only by spaces/slashes/hyphens, not punctuation like comma/period)
+        // Ensure tokens are contiguous (separated only by spaces/hyphens, not punctuation like comma/period)
         let contiguous = true;
         for (let k = 0; k < phraseTokens.length - 1; k++) {
           const between = text.slice(phraseTokens[k].end, phraseTokens[k + 1].start);
@@ -488,6 +504,11 @@ export function extractTermAtOffset(
   }
   if (lower.endsWith('ing') && SPM_GLOSSARY[lower.slice(0, -3)]) {
     return { term: rawWord, glossaryZh: SPM_GLOSSARY[lower.slice(0, -3)] };
+  }
+
+  // Skip short or common stopwords so we don't fire unnecessary third-party online translation requests
+  if (lower.length < 4 || COMMON_ENGLISH_STOPWORDS.has(lower)) {
+    return null;
   }
 
   return { term: rawWord, glossaryZh: null };
