@@ -5,7 +5,7 @@
     --bg-canvas: #F8FAFC;
     --bg-card: #FFFFFF;
     --text-primary: #0F172A;
-    --text-secondary: #475569;
+    --text-secondary: #334155;
     --color-artery: #E11D48;
     --color-vein: #2563EB;
     --color-lymph: #0D9488;
@@ -17,7 +17,7 @@
   html {
     font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
     font-size: 16px;
-    line-height: 1.7;
+    line-height: 1.6;
     scroll-behavior: smooth;
     background-color: #F8FAFC;
     color: #0F172A;
@@ -26,7 +26,23 @@
   body {
     margin: 0;
     min-height: 100vh;
-    font-size: 18px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #0F172A;
+  }
+
+  /* Educational readability: consistent 1.6 line-height, 1em paragraph spacing, 720px max reading measure */
+  .teaching-step p,
+  .teaching-step li {
+    line-height: 1.6;
+  }
+
+  .teaching-step p {
+    max-width: 720px;
+  }
+
+  .teaching-step p + p {
+    margin-top: 1em;
   }
 }
 

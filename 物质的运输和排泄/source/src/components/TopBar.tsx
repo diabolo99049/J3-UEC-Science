@@ -64,7 +64,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 
           {page === 'human' && (
             <>
-              <span className="text-slate-400">/</span>
+              <span className="text-slate-600">/</span>
               <button
                 type="button"
                 onClick={() => onNavigateHuman('overview')}
@@ -78,7 +78,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               </button>
               {humanSub !== 'overview' && (
                 <>
-                  <span className="text-slate-400">/</span>
+                  <span className="text-slate-600">/</span>
                   <span
                     className={`rounded-xl px-3 py-1.5 ${
                       humanSub === 'blood'
@@ -101,7 +101,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 
           {page === 'plant' && (
             <>
-              <span className="text-slate-400">/</span>
+              <span className="text-slate-600">/</span>
               <button
                 type="button"
                 onClick={() => onNavigatePlant('transport')}
@@ -109,7 +109,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               >
                 {t('植物结构与功能', 'Plant Structure & Function')}
               </button>
-              <span className="text-slate-400">/</span>
+              <span className="text-slate-600">/</span>
               <span
                 className={`rounded-xl px-3 py-1.5 ${
                   plantSub === 'transport'

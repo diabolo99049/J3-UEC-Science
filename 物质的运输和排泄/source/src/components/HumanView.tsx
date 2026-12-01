@@ -280,7 +280,7 @@ export const HumanView: React.FC<HumanViewProps> = ({ subView, onChangeSubView }
 
             <div className="mt-3 rounded-xl border border-slate-100 bg-slate-50 px-4 py-2.5 text-sm font-medium text-slate-700 flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5">
-                <Activity className="h-4 w-4 text-slate-500" />
+                <Activity className="h-4 w-4 text-slate-700" />
                 <span>
                   {clickedHint
                     ? `${t('已点击：', 'Selected: ')}${clickedHint}`

@@ -23,7 +23,11 @@
 - **统一语义色板**（[index.css](file:///d:/互动式教学网页/src/index.css)）：
   - 画布 `#F8FAFC`、纯白卡片 `#FFFFFF`、主文字 `#0F172A`、辅助文字 `#475569`。
   - 动脉 `#E11D48`、静脉 `#2563EB`、淋巴 `#0D9488`、排泄 `#D97706`、木质部 `#0284C7`、韧皮部 `#16A34A`。
-- **教室远距可读字体**：`html { font-size: 16px }`（保留 Tailwind 默认响应式断点）+ `body { font-size: 18px }`，无衬线中文字体栈 `'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif`。
+- **教室远距可读字体与排版红线**：
+  - 全局基准字号：`html, body { font-size: 16px; line-height: 1.6; }`；核心学习正文与题目描述保持在 `16px–18px`（`1rem–1.125rem`），段落间距 `1em`，纯文本阅读容器最大宽度限制为 `720px`（约 `65ch`）以保证最佳阅读视线。
+  - 最小字号红线：严禁出现小于 `14px`（`0.875rem`）的功能性文字（含按钮、选项、图表标签、滑块说明）；纯装饰性角标不得小于 `12px`（`0.75rem`）。
+  - WCAG AA+ 高对比度：深色字（`#0F172A` / `#334155`）配浅底，避免使用低对比度的浅灰色小字（`slate-400` / `slate-500`）承载可读说明。
+  - 无衬线中文字体栈：`'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif`。
 - **离线单文件交付工程栈**：`React 19 + Vite 6 + TypeScript 5.7 + Tailwind CSS 4 + lucide-react + vite-plugin-singlefile`（`base: './'`），打包产出单个 `index.html` + `images/` 独立中文主题目录，支持 U 盘离线直接打开或托管至 GitHub Pages。
 
 ---

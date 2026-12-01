@@ -37,7 +37,7 @@ export const StepReveal: React.FC<StepRevealProps> = ({
   return (
     <div
       ref={cardRef}
-      className={`animate-step-in rounded-2xl bg-white p-6 sm:p-7 shadow-sm transition-all ${
+      className={`teaching-step animate-step-in rounded-2xl bg-white p-6 sm:p-7 shadow-sm transition-all ${
         isCurrent
           ? 'ring-2 ring-offset-2 ring-slate-900/15 border border-slate-300'
           : 'border border-slate-200'
@@ -48,7 +48,7 @@ export const StepReveal: React.FC<StepRevealProps> = ({
 
       {hasMore && (
         <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
-          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500">
+          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700">
             <Sparkles className="h-4 w-4 text-amber-500" />
             <span>
               {t(

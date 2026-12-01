@@ -255,7 +255,7 @@ export const LiveHeartRateMonitor: React.FC<LiveHeartRateMonitorProps> = ({
           </span>
 
           {/* Synced Beat & Pulse Indicators */}
-          <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-800 px-2.5 py-1 text-xs sm:text-sm font-semibold">
+          <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-800 px-2.5 py-1 text-sm font-semibold">
             <span
               className={`h-2.5 w-2.5 rounded-full transition-all duration-100 ${
                 beatFlash ? 'bg-rose-400 scale-125 shadow-[0_0_8px_#fb7185]' : 'bg-rose-900'
@@ -264,7 +264,7 @@ export const LiveHeartRateMonitor: React.FC<LiveHeartRateMonitorProps> = ({
             <span className="text-slate-300">{t('心跳搏动', 'Heartbeat')}</span>
           </span>
 
-          <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-800 px-2.5 py-1 text-xs sm:text-sm font-semibold">
+          <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-800 px-2.5 py-1 text-sm font-semibold">
             <Radio
               className={`h-3.5 w-3.5 transition-all duration-100 ${
                 pulseFlash ? 'text-emerald-400 scale-110' : 'text-slate-600'
@@ -285,7 +285,7 @@ export const LiveHeartRateMonitor: React.FC<LiveHeartRateMonitorProps> = ({
           <button
             type="button"
             onClick={() => setPaused((v) => !v)}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-600 bg-slate-800 px-3 py-1 text-xs sm:text-sm font-bold text-slate-200 hover:bg-slate-700 transition"
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-600 bg-slate-800 px-3 py-1 text-sm font-bold text-slate-200 hover:bg-slate-700 transition"
           >
             {paused ? (
               <>

@@ -642,7 +642,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectHuman, onSelectPlant
       </section>
 
       {/* Subtle Footer Note */}
-      <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-5 text-sm text-slate-500">
+      <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-5 text-sm text-slate-700">
         <span className="inline-flex items-center gap-1.5">
           <Leaf className="h-4 w-4 text-[#16A34A]" />
           <span>

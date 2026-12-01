@@ -454,7 +454,7 @@ export const TranslationFinger: React.FC = () => {
         <span
           title="无网络"
           aria-label="无网络"
-          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-400 cursor-not-allowed select-none"
+          className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-slate-100 px-2.5 py-1 text-sm font-semibold text-slate-600 cursor-not-allowed select-none"
         >
           <VolumeX className="h-4 w-4" />
           <span>无网络</span>

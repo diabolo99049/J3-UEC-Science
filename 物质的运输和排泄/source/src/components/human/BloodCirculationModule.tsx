@@ -668,7 +668,7 @@ export const BloodCirculationModule: React.FC<BloodCirculationModuleProps> = ({
 
             {gasExchangeTab === 'hemoglobin' && (
               <div className="mb-3 flex justify-center">
-                <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 text-xs font-bold">
+                <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 text-sm font-bold">
                   <button
                     type="button"
                     onClick={() => setHbHighO2(true)}
@@ -3119,7 +3119,7 @@ export const BloodCirculationModule: React.FC<BloodCirculationModuleProps> = ({
             {/* Sub-toggles preserved exclusively for Original Heart Blood Flow Overview */}
             {circViewMode === 'heart' && (
               <div className="flex flex-wrap items-center justify-center gap-2">
-                <span className="text-sm font-semibold text-slate-500">
+                <span className="text-sm font-semibold text-slate-700">
                   {t('叠加显示：', 'Overlay Loops:')}
                 </span>
                 <button
@@ -3213,7 +3213,7 @@ export const BloodCirculationModule: React.FC<BloodCirculationModuleProps> = ({
                 )}
               </p>
             </div>
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-slate-700">
               {t(
                 '💡 提示：点击上方按钮或右侧任意卡片，可切换「心脏血流总览」「肺循环」「体循环」「冠状循环」专属图解。',
                 '💡 Tip: Click the top buttons or any card above to switch between Heart Flow Overview, Pulmonary, Systemic, and Coronary Circulation diagrams.'
@@ -3315,17 +3315,17 @@ export const BloodCirculationModule: React.FC<BloodCirculationModuleProps> = ({
         {/* Live Telemetry Cards */}
         <div className="grid gap-4 sm:grid-cols-3 mb-5">
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-            <div className="text-sm font-bold text-slate-500">
+            <div className="text-sm font-bold text-slate-700">
               {t('血压（收缩压 / 舒张压）', 'Blood Pressure (Systolic / Diastolic)')}
             </div>
             <div className="mt-1 text-2xl font-extrabold text-[#E11D48]">{activePreset.bp}</div>
-            <div className="mt-1 text-sm text-slate-600">
+            <div className="mt-1 text-sm text-slate-700">
               {t('理想范围：约 120/80 mmHg', 'Ideal range: ~120/80 mmHg (measured by sphygmomanometer)')}
             </div>
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-            <div className="text-sm font-bold text-slate-500">
+            <div className="text-sm font-bold text-slate-700">
               {t('心率（每分钟心跳次数）', 'Heart Rate (beats per minute)')}
             </div>
             <div className="mt-1 text-2xl font-extrabold text-slate-900 flex items-center gap-2">
@@ -3335,17 +3335,17 @@ export const BloodCirculationModule: React.FC<BloodCirculationModuleProps> = ({
               />
               <span>{activePreset.hr[lang]}</span>
             </div>
-            <div className="mt-1 text-sm text-slate-600">
+            <div className="mt-1 text-sm text-slate-700">
               {t('成人安静：60–100 次/分（新生儿 120–160）', 'Adult resting: 60–100 bpm (newborns: 120–160 bpm)')}
             </div>
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-            <div className="text-sm font-bold text-slate-500">
+            <div className="text-sm font-bold text-slate-700">
               {t('脉搏触摸表现（手腕 / 颈部）', 'Palpable Pulse (Wrist / Neck)')}
             </div>
             <div className="mt-1 text-base font-bold text-slate-900">{activePreset.pulseDesc[lang]}</div>
-            <span className={`mt-2 inline-block rounded-lg px-2.5 py-0.5 text-xs font-bold ${activePreset.badgeColor}`}>
+            <span className={`mt-2 inline-block rounded-lg px-2.5 py-0.5 text-sm font-bold ${activePreset.badgeColor}`}>
               {activePreset.label[lang]}
             </span>
           </div>

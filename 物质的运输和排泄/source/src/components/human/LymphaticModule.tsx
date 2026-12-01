@@ -1620,7 +1620,7 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
                 <span className="text-xl sm:text-2xl font-extrabold text-[#0D9488]">
                   {pick(activeSite.name)}
                 </span>
-                <span className="rounded-lg bg-teal-50 px-2.5 py-1 text-xs font-bold text-[#0F766E]">
+                <span className="rounded-lg bg-teal-50 px-2.5 py-1 text-sm font-bold text-[#0F766E]">
                   {pick(activeSite.subtitle)}
                 </span>
               </div>

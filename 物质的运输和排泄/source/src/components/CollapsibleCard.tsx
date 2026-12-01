@@ -101,7 +101,7 @@ const StructuredAnswerView: React.FC<{
             <span className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-white/90 px-2.5 py-0.5 text-sm font-semibold border border-slate-200/80">
               {structured.steps.map((step, idx) => (
                 <React.Fragment key={`${step.role}-${idx}`}>
-                  {idx > 0 && <span className="text-slate-400">→</span>}
+                  {idx > 0 && <span className="text-slate-600">→</span>}
                   <span className={ROLE_RAIL_COLORS[step.role]}>{getStepLabel(step)}</span>
                 </React.Fragment>
               ))}
@@ -143,7 +143,7 @@ const StructuredAnswerView: React.FC<{
 
       {/* Body: Step-by-step Logic Breakdown OR Continuous Model Answer (both preserve <Kw> yellow highlight) */}
       {viewMode === 'logic' ? (
-        <div className="space-y-2.5">
+        <div className="space-y-2.5 max-w-[720px]">
           {structured.steps.map((step, idx) => (
             <div key={`${step.role}-${idx}`} className="flex items-start gap-2.5">
               <span
@@ -151,12 +151,12 @@ const StructuredAnswerView: React.FC<{
               >
                 {getStepLabel(step)}
               </span>
-              <div className="flex-1 text-[17.5px] leading-relaxed text-slate-800">{step.text}</div>
+              <div className="flex-1 text-[17px] leading-[1.6] text-slate-800">{step.text}</div>
             </div>
           ))}
         </div>
       ) : (
-        <p className="text-[18px] leading-relaxed text-slate-800">
+        <p className="max-w-[720px] text-[17px] leading-[1.6] text-slate-800">
           {structured.steps.map((step, idx) => (
             <React.Fragment key={`${step.role}-${idx}`}>
               {idx > 0 && (lang === 'zh' ? '' : ' ')}

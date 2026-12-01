@@ -1,0 +1,4 @@
+## UI & Typography Rules for Educational Web Apps
+- **Global Base & Body Text**: Set global base font size (`html`, `body`) to `16px` (`1rem`). Default body text, core learning explanations, and question descriptions must be `16px`–`18px` (`1rem`–`1.125rem`) with `line-height: 1.6` and `1em` paragraph spacing.
+- **Minimum Font Size**: Never use font sizes smaller than `14px` (`0.875rem`) for readable content, interactive controls (buttons, options, sliders), or diagram labels. Purely decorative corner badges/captions must be at least `12px` (`0.75rem`).
+- **Layout & Contrast**: Constrain reading text containers to `max-width: 65ch` (approx. `720px`) for optimal eye tracking. Maintain high contrast (WCAG AA+, dark text on light backgrounds) and avoid low-contrast muted gray text for important explanations or controls.
