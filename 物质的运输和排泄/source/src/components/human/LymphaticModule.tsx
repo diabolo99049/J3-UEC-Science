@@ -4,7 +4,7 @@ import { usePresentation } from '../../context/PresentationContext';
 import { BiText, useLanguage } from '../../context/LanguageContext';
 import { HumanFocusPart } from '../../types';
 import { StepReveal } from '../StepReveal';
-import { QuizCard, ThinkCard } from '../CollapsibleCard';
+import { Kw, QuizCard, ThinkCard } from '../CollapsibleCard';
 
 interface LymphaticModuleProps {
   onFocusChange: (part: HumanFocusPart) => void;
@@ -836,10 +836,57 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
                   '试说明营养物质在血液循环系统中主要的运输方式。',
                   'Describe the main ways nutrients and respiratory gases are transported in the blood circulatory system.'
                 ),
-                answer: t(
-                  '主要有两种方式：① 溶解运输：葡萄糖、氨基酸、矿物盐等水溶性营养物质溶解在血浆中运输；② 结合运输：氧气与红细胞中的血红蛋白结合进行运输（另有脂类先进入毛细淋巴管再经胸导管汇入血液）。',
-                  'There are two main modes: ① Dissolved in plasma: water-soluble nutrients such as glucose, amino acids, and mineral salts dissolve directly in blood plasma; ② Bound transport: oxygen binds to haemoglobin inside red blood cells (while lipids enter lacteals/lymphatic capillaries first before returning to blood via the thoracic duct).'
-                ),
+                structuredAnswer: {
+                  framework: 'concept',
+                  steps: [
+                    {
+                      role: 'step1',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            血液循环系统主要通过<Kw>溶解运输</Kw>与<Kw>结合运输</Kw>两种方式运送营养物质与呼吸气体。
+                          </>
+                        ) : (
+                          <>
+                            The blood circulatory system transports nutrients and respiratory gases mainly via two modes:{' '}
+                            <Kw>dissolved in blood plasma</Kw> and <Kw>bound transport</Kw>.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step2',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            葡萄糖、氨基酸、矿物盐等水溶性营养物质直接溶解在<Kw>血浆</Kw>中随血流运输；氧气则与红细胞中的
+                            <Kw>血红蛋白</Kw>结合进行运输。
+                          </>
+                        ) : (
+                          <>
+                            Water-soluble nutrients such as <Kw>glucose</Kw>, <Kw>amino acids</Kw>, and{' '}
+                            <Kw>mineral salts</Kw> dissolve directly in <Kw>blood plasma</Kw>, whereas <Kw>oxygen</Kw>{' '}
+                            binds to <Kw>haemoglobin</Kw> inside <Kw>red blood cells</Kw>.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step3',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            此外，不溶于水的<Kw>脂类</Kw>先进入小肠绒毛的<Kw>毛细淋巴管</Kw>，再经<Kw>胸导管</Kw>
+                            汇入血液循环，共同确保各类物质高效送达全身。
+                          </>
+                        ) : (
+                          <>
+                            In addition, water-insoluble <Kw>lipids</Kw> first enter <Kw>lacteals</Kw> (lymphatic
+                            capillaries) before returning to the bloodstream via the <Kw>thoracic duct</Kw>, ensuring all
+                            nutrients reach body cells efficiently.
+                          </>
+                        ),
+                    },
+                  ],
+                },
               },
               {
                 id: 'lq2',
@@ -847,10 +894,56 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
                   '营养物质是如何从血液输送到细胞中的？这个过程中涉及哪些步骤和中间环节？',
                   'How are nutrients delivered from the blood to body cells? What intermediate medium and steps are involved?'
                 ),
-                answer: t(
-                  '营养物质先随血液流经毛细血管，从血浆渗透出来进入细胞周围的“组织液”（配送中心），再通过细胞膜以扩散等方式进入组织细胞（收货地）内部。',
-                  'Nutrients travel in blood to tissue capillaries, filter out of blood plasma across the capillary wall into the surrounding tissue fluid (interstitial fluid, the "distribution hub"), and then diffuse across cell membranes into the tissue cells.'
-                ),
+                structuredAnswer: {
+                  framework: 'concept',
+                  steps: [
+                    {
+                      role: 'step1',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            营养物质从血液送入细胞需以<Kw>组织液</Kw>（细胞间隙液）作为中间交换媒介。
+                          </>
+                        ) : (
+                          <>
+                            Delivery of nutrients from blood to body cells requires <Kw>tissue fluid</Kw> (interstitial
+                            fluid) as the intermediate exchange medium.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step2',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            营养物质先随血液流经<Kw>毛细血管</Kw>，从<Kw>血浆</Kw>透过<Kw>毛细血管壁</Kw>
+                            渗出进入细胞周围的<Kw>组织液</Kw>。
+                          </>
+                        ) : (
+                          <>
+                            Nutrients first travel in blood to <Kw>blood capillaries</Kw> and filter out of{' '}
+                            <Kw>blood plasma</Kw> across the <Kw>capillary wall</Kw> into the surrounding{' '}
+                            <Kw>tissue fluid</Kw>.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step3',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            随后，这些营养物质通过<Kw>扩散作用</Kw>穿过<Kw>细胞膜</Kw>进入<Kw>组织细胞</Kw>
+                            内部，供细胞代谢利用。
+                          </>
+                        ) : (
+                          <>
+                            They then enter the <Kw>tissue cells</Kw> by <Kw>diffusion</Kw> across the{' '}
+                            <Kw>cell membrane</Kw> to support cellular metabolism.
+                          </>
+                        ),
+                    },
+                  ],
+                },
               },
             ]}
           />
@@ -1249,10 +1342,55 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
                   '淋巴循环的动力来源是心脏吗？为什么？',
                   'Is the heart the direct driving force behind lymphatic circulation? Why or why not?'
                 ),
-                answer: t(
-                  '不是。淋巴管不像动脉直接连接心脏，心脏收缩的泵血压力无法直接推动毛细淋巴管内的液体。淋巴液主要依靠周围骨骼肌收缩的挤压、呼吸运动造成的胸腔负压以及管内单向瓣膜的防倒流作用而单向流动回静脉。',
-                  'No. Lymphatic vessels are not directly connected to the heart like arteries, so cardiac pumping pressure cannot directly propel lymph. Instead, lymph is pushed forward mainly by the contraction of surrounding skeletal muscles, negative pressure in the thorax during breathing, and one-way valves inside lymphatic vessels that prevent backflow.'
-                ),
+                structuredAnswer: {
+                  framework: 'claim',
+                  steps: [
+                    {
+                      role: 'step1',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            <Kw>不是</Kw>，心脏不是淋巴循环的直接动力来源。
+                          </>
+                        ) : (
+                          <>
+                            <Kw>No</Kw>, the heart is not the direct driving force behind lymphatic circulation.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step2',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            淋巴管不像动脉那样直接连接心脏，因此心脏收缩产生的泵血压力无法直接推动<Kw>毛细淋巴管</Kw>
+                            内的淋巴液。
+                          </>
+                        ) : (
+                          <>
+                            Unlike arteries, lymphatic vessels are not directly connected to the heart, so cardiac pumping
+                            pressure cannot directly propel lymph inside <Kw>lymphatic capillaries</Kw>.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step3',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            淋巴液主要依靠周围<Kw>骨骼肌收缩</Kw>的挤压、呼吸运动造成的<Kw>胸腔负压</Kw>以及淋巴管内
+                            <Kw>单向瓣膜</Kw>的防倒流作用，才能单向流动并汇回静脉。
+                          </>
+                        ) : (
+                          <>
+                            Instead, lymph is propelled unidirectionally back into the veins mainly by the{' '}
+                            <Kw>contraction of skeletal muscles</Kw>, <Kw>negative pressure in the thorax</Kw> during
+                            breathing, and <Kw>one-way valves</Kw> inside lymphatic vessels that <Kw>prevent backflow</Kw>.
+                          </>
+                        ),
+                    },
+                  ],
+                },
               },
             ]}
           />
@@ -1536,10 +1674,57 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
                   '试以简单的示意图辅助，用文字说明血浆、组织液、淋巴液的关联。',
                   'Explain in words (supported by a simple flow diagram) the relationship among blood plasma, tissue fluid, and lymph.'
                 ),
-                answer: t(
-                  '血浆的一部分成分透过毛细血管壁渗出到细胞间隙，形成组织液（不含红细胞）；组织液大部分返回毛细血管，其余多余的组织液进入毛细淋巴管形成淋巴液；淋巴液经淋巴管汇入胸导管，最终注入锁骨下静脉重新回到血浆中。',
-                  'Part of blood plasma filters out through capillary walls into intercellular spaces to form tissue fluid (containing no red blood cells). Most tissue fluid returns to blood capillaries, while excess tissue fluid enters blind-ended lymphatic capillaries to become lymph. Lymph flows through lymphatic vessels into the thoracic duct and empties into the subclavian vein, rejoining blood plasma.'
-                ),
+                structuredAnswer: {
+                  framework: 'cause',
+                  steps: [
+                    {
+                      role: 'step1',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            当血液流经毛细血管时，部分<Kw>血浆</Kw>成分在血压推动下透过<Kw>毛细血管壁</Kw>
+                            渗出到细胞间隙，形成不含红细胞的<Kw>组织液</Kw>。
+                          </>
+                        ) : (
+                          <>
+                            As blood flows through capillaries, part of <Kw>blood plasma</Kw> filters out through the{' '}
+                            <Kw>capillary wall</Kw> into intercellular spaces to form <Kw>tissue fluid</Kw> (which
+                            contains <Kw>no red blood cells</Kw>).
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step2',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            大部分组织液会直接回渗返回毛细血管，而其余<Kw>多余的组织液</Kw>则进入盲端的
+                            <Kw>毛细淋巴管</Kw>，形成<Kw>淋巴液</Kw>。
+                          </>
+                        ) : (
+                          <>
+                            Most tissue fluid returns to blood capillaries, while <Kw>excess tissue fluid</Kw> enters{' '}
+                            <Kw>blind-ended lymphatic capillaries</Kw> to become <Kw>lymph</Kw>.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step3',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            淋巴液经各级淋巴管汇入<Kw>胸导管</Kw>，最终注入<Kw>锁骨下静脉</Kw>重新回到<Kw>血浆</Kw>
+                            中，从而维持体液平衡。
+                          </>
+                        ) : (
+                          <>
+                            Lymph then flows through lymphatic vessels into the <Kw>thoracic duct</Kw> and empties into
+                            the <Kw>subclavian vein</Kw>, rejoining <Kw>blood plasma</Kw> to maintain fluid balance.
+                          </>
+                        ),
+                    },
+                  ],
+                },
               },
               {
                 id: 'lq4',
@@ -1547,10 +1732,61 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
                   '简述毛细淋巴管和毛细血管在结构和功能上的主要区别。',
                   'Briefly compare the main structural and functional differences between lymphatic capillaries and blood capillaries.'
                 ),
-                answer: t(
-                  '结构上：毛细血管两端分别连接小动脉和小静脉，通透性相对较低；毛细淋巴管一端为盲端，由单层细胞构成但通透性更高，且较大淋巴管内有瓣膜。功能上：毛细血管主要负责血浆与组织液间的气体及水溶性物质交换；毛细淋巴管主要回收多余组织液以及不溶于水的脂类等大分子物质。',
-                  'Structurally: blood capillaries connect arterioles to venules at both ends and have lower permeability, whereas lymphatic capillaries are blind-ended, made of a single cell layer with higher permeability, and lead into larger lymphatic vessels with valves. Functionally: blood capillaries exchange gases and water-soluble substances between plasma and tissue fluid, while lymphatic capillaries drain excess tissue fluid and absorb water-insoluble lipids (via lacteals) and large molecules.'
-                ),
+                structuredAnswer: {
+                  framework: 'concept',
+                  steps: [
+                    {
+                      role: 'step1',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            在结构上，<Kw>毛细血管</Kw>两端分别连接小动脉和小静脉、通透性较低；而<Kw>毛细淋巴管</Kw>
+                            一端闭合为<Kw>盲端</Kw>，由单层细胞构成且<Kw>通透性更高</Kw>，其汇入的较大淋巴管内具有
+                            <Kw>单向瓣膜</Kw>。
+                          </>
+                        ) : (
+                          <>
+                            Structurally, <Kw>blood capillaries</Kw> connect arterioles to venules at both ends with
+                            lower permeability, whereas <Kw>lymphatic capillaries</Kw> are <Kw>blind-ended</Kw>, have{' '}
+                            <Kw>higher permeability</Kw> across their single-cell wall, and drain into larger lymphatic
+                            vessels with <Kw>one-way valves</Kw>.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step2',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            在功能上，毛细血管主要负责血浆与组织液之间的<Kw>气体交换</Kw>及<Kw>水溶性营养物质</Kw>
+                            运输；毛细淋巴管则负责回收<Kw>多余组织液</Kw>及吸收不溶于水的<Kw>脂类</Kw>等大分子物质。
+                          </>
+                        ) : (
+                          <>
+                            Functionally, blood capillaries carry out <Kw>gaseous exchange</Kw> and transport{' '}
+                            <Kw>water-soluble substances</Kw> between plasma and tissue fluid, while lymphatic capillaries
+                            drain <Kw>excess tissue fluid</Kw> and absorb water-insoluble <Kw>lipids</Kw> (via{' '}
+                            <Kw>lacteals</Kw>) and large molecules.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step3',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            两者结构与功能相适应，既保证细胞高效获取养分与氧气，又防止大分子和多余液体滞留引发
+                            <Kw>组织水肿</Kw>。
+                          </>
+                        ) : (
+                          <>
+                            Their structures match their functions, ensuring efficient nutrient and oxygen exchange while
+                            preventing large molecules and excess fluid from accumulating to cause <Kw>oedema</Kw>.
+                          </>
+                        ),
+                    },
+                  ],
+                },
               },
               {
                 id: 'lq5a',
@@ -1558,10 +1794,59 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
                   '淋巴循环与血液循环的主要区别是什么？',
                   'What are the key differences between lymphatic circulation and blood circulation?'
                 ),
-                answer: t(
-                  '血液循环以心脏为动力，在封闭管道（心脏与血管）中持续循环流动；淋巴循环无心脏直接驱动，由组织间隙中的盲端毛细淋巴管起始单向流动，最终经胸导管汇入锁骨下静脉回归血液。',
-                  'Blood circulation is pumped by the heart in a continuous closed loop (heart and blood vessels). Lymphatic circulation has no direct heart pump; it starts at blind-ended lymphatic capillaries in tissue spaces, flows unidirectionally (assisted by skeletal muscles, breathing, and valves), and returns to the bloodstream via the thoracic duct and subclavian vein.'
-                ),
+                structuredAnswer: {
+                  framework: 'concept',
+                  steps: [
+                    {
+                      role: 'step1',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            <Kw>血液循环</Kw>以<Kw>心脏</Kw>为直接动力，在心脏与血管构成的<Kw>封闭管道</Kw>
+                            中持续循环流动。
+                          </>
+                        ) : (
+                          <>
+                            <Kw>Blood circulation</Kw> is pumped directly by the <Kw>heart</Kw> in a continuous{' '}
+                            <Kw>closed loop</Kw> formed by the heart and blood vessels.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step2',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            <Kw>淋巴循环</Kw>没有心脏直接驱动，而是从组织间隙的<Kw>盲端毛细淋巴管</Kw>
+                            起始，依靠骨骼肌收缩、呼吸运动与<Kw>单向瓣膜</Kw>推动<Kw>单向流动</Kw>。
+                          </>
+                        ) : (
+                          <>
+                            <Kw>Lymphatic circulation</Kw> has no direct heart pump; it begins at{' '}
+                            <Kw>blind-ended lymphatic capillaries</Kw> in tissue spaces and flows{' '}
+                            <Kw>unidirectionally</Kw>, driven by <Kw>skeletal muscle contraction</Kw>, breathing
+                            movements, and <Kw>one-way valves</Kw>.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step3',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            淋巴液最终经<Kw>胸导管</Kw>汇入<Kw>锁骨下静脉</Kw>
+                            回归血液，因此淋巴循环是血液循环的重要辅助系统。
+                          </>
+                        ) : (
+                          <>
+                            Because lymph eventually returns to the bloodstream via the <Kw>thoracic duct</Kw> and{' '}
+                            <Kw>subclavian vein</Kw>, the lymphatic circulation serves as an essential complementary
+                            transport system to blood circulation.
+                          </>
+                        ),
+                    },
+                  ],
+                },
               },
               {
                 id: 'lq5b',
@@ -1569,10 +1854,57 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
                   '淋巴系统有哪些主要功能？',
                   'What are the main functions of the lymphatic system?'
                 ),
-                answer: t(
-                  '① 辅助运输脂类等不溶于水的大分子物质；② 回收多余组织液维持体液平衡、防止组织水肿；③ 配合淋巴结（如颈部、腋窝、腹股沟处）、脾脏和扁桃体过滤病原体并运输免疫细胞与抗体，参与人体免疫防御。',
-                  '① Transports water-insoluble lipids (absorbed by lacteals) and large molecules; ② Drains excess tissue fluid back into the bloodstream to maintain fluid balance and prevent oedema; ③ Filters pathogens via lymph nodes (cervical, axillary, inguinal), spleen, and tonsils while transporting lymphocytes, phagocytes, and antibodies for immune defence.'
-                ),
+                structuredAnswer: {
+                  framework: 'concept',
+                  steps: [
+                    {
+                      role: 'step1',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            淋巴系统具有<Kw>辅助物质运输</Kw>、<Kw>维持体液平衡</Kw>与<Kw>免疫防御</Kw>三大核心功能。
+                          </>
+                        ) : (
+                          <>
+                            The lymphatic system performs three main functions: <Kw>lipid transport</Kw>,{' '}
+                            <Kw>maintaining fluid balance</Kw>, and <Kw>immune defence</Kw>.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step2',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            它能吸收并运输<Kw>脂类</Kw>等不溶于水的大分子物质，同时回收组织间隙中<Kw>多余的组织液</Kw>
+                            送回血液，防止<Kw>组织水肿</Kw>。
+                          </>
+                        ) : (
+                          <>
+                            It absorbs and transports water-insoluble <Kw>lipids</Kw> (via <Kw>lacteals</Kw>) and large
+                            molecules, while draining <Kw>excess tissue fluid</Kw> back into the bloodstream to prevent{' '}
+                            <Kw>oedema</Kw>.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step3',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            此外，淋巴系统还通过<Kw>淋巴结</Kw>（如颈部、腋窝、腹股沟处）、<Kw>脾脏</Kw>和
+                            <Kw>扁桃体</Kw>过滤病原体，并运输<Kw>免疫细胞</Kw>与<Kw>抗体</Kw>，保护人体免受感染。
+                          </>
+                        ) : (
+                          <>
+                            Furthermore, it filters pathogens through <Kw>lymph nodes</Kw> (cervical, axillary, inguinal),
+                            the <Kw>spleen</Kw>, and <Kw>tonsils</Kw>, while transporting <Kw>lymphocytes</Kw>,{' '}
+                            <Kw>phagocytes</Kw>, and <Kw>antibodies</Kw> to protect the body against infection.
+                          </>
+                        ),
+                    },
+                  ],
+                },
               },
             ]}
           />

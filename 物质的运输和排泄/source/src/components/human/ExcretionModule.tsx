@@ -4,7 +4,7 @@ import { usePresentation } from '../../context/PresentationContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { HumanFocusPart } from '../../types';
 import { StepReveal } from '../StepReveal';
-import { ThinkCard } from '../CollapsibleCard';
+import { Kw, ThinkCard } from '../CollapsibleCard';
 
 interface ExcretionModuleProps {
   onFocusChange: (part: HumanFocusPart) => void;
@@ -222,10 +222,58 @@ export const ExcretionModule: React.FC<ExcretionModuleProps> = ({ onFocusChange 
                   '人体散发体味能不能视为一种排泄行为？为什么？',
                   'Can emitting body odour be considered a form of excretion? Why or why not?'
                 ),
-                answer: t(
-                  '不能直接将“体味本身”等同于细胞代谢废物的排泄，但产生体味的部分来源与汗腺排汗有关。汗腺分泌汗液排出水、无机盐和少量尿素属于排泄；而皮肤表面细菌分解汗液中有机物产生气味，并不是细胞代谢产物直接排出的过程。',
-                  'Body odour itself cannot be directly equated with the excretion of cellular metabolic waste, although it is partly linked to sweating. Sweating — where sweat glands release water, mineral salts, and small amounts of urea — is excretion; however, the odour is produced when bacteria on the skin break down organic substances in sweat, which is not direct removal of cellular metabolic waste.'
-                ),
+                structuredAnswer: {
+                  framework: 'claim',
+                  steps: [
+                    {
+                      role: 'step1',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            <Kw>不能</Kw>直接将“散发体味本身”视为排泄行为，但体味的产生与<Kw>汗腺排汗</Kw>
+                            这一排泄过程有关。
+                          </>
+                        ) : (
+                          <>
+                            <Kw>No</Kw>, emitting body odour itself cannot be directly considered <Kw>excretion</Kw>,
+                            although it is linked to sweating.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step2',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            排泄是指排出细胞代谢产生的<Kw>代谢废物</Kw>；<Kw>汗腺</Kw>分泌汗液排出<Kw>水分</Kw>、
+                            <Kw>无机盐</Kw>和少量<Kw>尿素</Kw>属于排泄，而汗液刚排出时通常没有明显异味。
+                          </>
+                        ) : (
+                          <>
+                            Excretion refers to the removal of <Kw>metabolic waste products</Kw> from cellular
+                            metabolism; releasing <Kw>water</Kw>, <Kw>mineral salts</Kw>, and <Kw>urea</Kw> via{' '}
+                            <Kw>sweat glands</Kw> is excretion, and fresh sweat itself is largely odourless.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step3',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            体味实际是皮肤表面的<Kw>细菌分解</Kw>
+                            汗液中的有机物后产生的气味，并非人体细胞代谢产物直接排出的过程，因此体味本身不属于排泄。
+                          </>
+                        ) : (
+                          <>
+                            Body odour is actually produced when <Kw>bacteria on the skin</Kw> break down organic
+                            substances in sweat rather than by direct expulsion of cellular metabolic waste, so body
+                            odour itself is not excretion.
+                          </>
+                        ),
+                    },
+                  ],
+                },
               },
               {
                 id: 'ex-think-2',
@@ -233,10 +281,56 @@ export const ExcretionModule: React.FC<ExcretionModuleProps> = ({ onFocusChange 
                   '人体排出粪便是否属于排泄的过程？为什么？',
                   'Is the expulsion of faeces considered excretion? Why or why not?'
                 ),
-                answer: t(
-                  '一般而言不算（医学与生物学上称为“排遗”）。因为粪便主要是食物消化后未被吸收的残渣，从未真正进入人体细胞参与生理代谢；不过，随粪便一同排出的“胆红素”（经肝脏处理混入胆汁排入肠道）则属于人体代谢废物的排泄。',
-                  'Generally no — in biology this is called defaecation (egestion), not excretion. Faeces consist mainly of undigested and unabsorbed food residue that never entered body cells for metabolism. However, bilirubin expelled along with faeces (processed by the liver and released via bile into the intestine) is a true metabolic waste product.'
-                ),
+                structuredAnswer: {
+                  framework: 'claim',
+                  steps: [
+                    {
+                      role: 'step1',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            一般而言<Kw>不属于</Kw>排泄，生物学上将排出粪便称为<Kw>排遗</Kw>。
+                          </>
+                        ) : (
+                          <>
+                            Generally <Kw>no</Kw> — in biology, the expulsion of faeces is called <Kw>defaecation</Kw>{' '}
+                            (egestion), not <Kw>excretion</Kw>.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step2',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            粪便的主要成分是食物消化后<Kw>未被吸收的残渣</Kw>，这些物质从未真正进入人体细胞参与
+                            <Kw>细胞代谢</Kw>。
+                          </>
+                        ) : (
+                          <>
+                            Faeces consist mainly of <Kw>undigested and unabsorbed food residue</Kw> that never entered
+                            body cells to take part in <Kw>cellular metabolism</Kw>.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step3',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            不过，随粪便一同排出的<Kw>胆红素</Kw>（由<Kw>肝脏</Kw>处理后混入<Kw>胆汁</Kw>
+                            排入肠道）属于人体真正的<Kw>代谢废物</Kw>，其排出过程属于排泄。
+                          </>
+                        ) : (
+                          <>
+                            However, <Kw>bilirubin</Kw> expelled together with faeces (processed by the <Kw>liver</Kw>{' '}
+                            and released into the intestine via <Kw>bile</Kw>) is a true <Kw>metabolic waste product</Kw>,
+                            so its removal is excretion.
+                          </>
+                        ),
+                    },
+                  ],
+                },
               },
             ]}
           />

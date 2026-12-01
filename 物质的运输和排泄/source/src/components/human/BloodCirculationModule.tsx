@@ -9,7 +9,7 @@ import { usePresentation } from '../../context/PresentationContext';
 import { useLanguage, BiText } from '../../context/LanguageContext';
 import { HumanFocusPart } from '../../types';
 import { StepReveal } from '../StepReveal';
-import { QuizCard, ThinkCard } from '../CollapsibleCard';
+import { Kw, QuizCard, ThinkCard } from '../CollapsibleCard';
 import { LiveHeartRateMonitor } from './LiveHeartRateMonitor';
 
 interface BloodCirculationModuleProps {
@@ -1506,10 +1506,50 @@ export const BloodCirculationModule: React.FC<BloodCirculationModuleProps> = ({
                   '红细胞两面凹陷的圆盘型结构为什么有利于物质运输？',
                   'Why is the biconcave disc shape of erythrocytes advantageous for transporting oxygen?'
                 ),
-                answer: t(
-                  '双凹圆盘型结构大大增加了红细胞的表面积与体积比，有利于氧气更快速地扩散进出红细胞；同时成熟红细胞没有细胞核，能腾出更多空间容纳血红蛋白，且形态柔软易于变形通过狭窄的毛细血管。',
-                  'The biconcave disc shape greatly increases the surface area-to-volume ratio for faster diffusion of oxygen in and out of the cell. Having no nucleus when mature leaves more space to pack haemoglobin, and its flexible shape lets it squeeze easily through narrow blood capillaries.'
-                ),
+                structuredAnswer: {
+                  framework: 'concept',
+                  steps: [
+                    {
+                      role: 'step1',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            红细胞呈<Kw>双凹圆盘型</Kw>结构，且成熟时<Kw>无细胞核</Kw>。
+                          </>
+                        ) : (
+                          <>
+                            Mature erythrocytes have a <Kw>biconcave disc shape</Kw> and <Kw>no nucleus</Kw>.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step2',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            双凹形态能大大增加<Kw>表面积与体积比</Kw>，而无核结构可腾出更多空间容纳<Kw>血红蛋白</Kw>。
+                          </>
+                        ) : (
+                          <>
+                            The biconcave shape greatly increases the <Kw>surface area-to-volume ratio</Kw>, while lacking a nucleus provides more internal space to pack <Kw>haemoglobin</Kw>.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step3',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            因此，这种结构有利于氧气更快速地<Kw>扩散</Kw>进出，且柔软易变形以顺利通过狭窄的<Kw>毛细血管</Kw>，显著提升输氧效率。
+                          </>
+                        ) : (
+                          <>
+                            As a result, oxygen can <Kw>diffuse</Kw> in and out much faster, and the flexible disc can squeeze easily through narrow <Kw>blood capillaries</Kw> for efficient oxygen transport.
+                          </>
+                        ),
+                    },
+                  ],
+                },
               },
               {
                 id: 't2',
@@ -1518,10 +1558,50 @@ export const BloodCirculationModule: React.FC<BloodCirculationModuleProps> = ({
                   'In Fig 3-5: ① is fresh blood, ② is normal separated blood, ③ is serum after erythrocytes rupture, and ④ is cloudy serum due to high lipid content. How do tubes ③ and ④ differ from tube ②?'
                 ),
                 visual: <FourBloodTubesInteractive />,
-                answer: t(
-                  '② 的上层血浆呈透明淡黄色；③ 因红细胞破裂导致血红蛋白释放到血清中，上层液体呈红色且可能含有血凝块（自然凝固后的血清）；④ 因血液中脂质含量过高，上层血清呈浅乳白色混浊状而不透明。',
-                  'Tube ② has clear pale-yellow blood plasma on top. In tube ③, ruptured erythrocytes release haemoglobin into the serum, making the upper layer reddish (and a blood clot may form). In tube ④, high lipid levels (chylomicrons / lipid droplets) make the upper serum cloudy and milky-white instead of transparent.'
-                ),
+                structuredAnswer: {
+                  framework: 'claim',
+                  steps: [
+                    {
+                      role: 'step1',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            与正常分层的 ② 相比，③ 和 ④ 的<Kw>上层血清颜色与透明度</Kw>均发生了明显变化。
+                          </>
+                        ) : (
+                          <>
+                            Compared with normal separated blood in tube ②, tubes ③ and ④ show distinct changes in the <Kw>colour and clarity of the upper serum layer</Kw>.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step2',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            ② 的上层<Kw>血浆</Kw>呈<Kw>透明淡黄色</Kw>；③ 的上层液体呈<Kw>红色</Kw>（且可能含血凝块）；④ 的上层血清呈<Kw>浅乳白色混浊状</Kw>而不透明。
+                          </>
+                        ) : (
+                          <>
+                            Tube ② has <Kw>clear pale-yellow</Kw> <Kw>blood plasma</Kw> on top, whereas tube ③ has a <Kw>reddish</Kw> upper layer (and may contain a blood clot), and tube ④ has a <Kw>cloudy, milky-white</Kw> opaque serum.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step3',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            这是因为 ③ 中红细胞破裂（<Kw>溶血</Kw>）使内部的<Kw>血红蛋白</Kw>释放到血清中；而 ④ 则是由于血液中<Kw>脂质含量过高</Kw>，悬浮的脂滴使血清混浊不清。
+                          </>
+                        ) : (
+                          <>
+                            This occurs because ruptured erythrocytes (<Kw>haemolysis</Kw>) in tube ③ release red <Kw>haemoglobin</Kw> into the serum, while <Kw>high lipid levels</Kw> in tube ④ scatter light and make the serum cloudy.
+                          </>
+                        ),
+                    },
+                  ],
+                },
               },
             ]}
           />
@@ -2087,10 +2167,50 @@ export const BloodCirculationModule: React.FC<BloodCirculationModuleProps> = ({
                 '为什么心脏收缩时会产生高压？（提示：联系初二“压强与体积的关系”）',
                 'Why does the heart generate high pressure when it contracts? (Hint: relate volume and pressure)'
               ),
-              answer: t(
-                '当心肌强力收缩时，心室内的容积急剧缩小，挤压内部几乎不可压缩的血液，使血液对心室壁和血管壁产生极大的压强，从而形成高压并将血液泵入动脉。',
-                'When cardiac muscle contracts strongly, the volume inside the ventricles decreases sharply, compressing the nearly incompressible blood inside. This generates high hydrostatic pressure against the ventricular walls and forces blood out into the arteries.'
-              ),
+              structuredAnswer: {
+                framework: 'cause',
+                steps: [
+                  {
+                    role: 'step1',
+                    text:
+                      lang === 'zh' ? (
+                        <>
+                          心脏收缩（<Kw>收缩期</Kw>）时，厚实的<Kw>心肌</Kw>产生强力收缩。
+                        </>
+                      ) : (
+                        <>
+                          During <Kw>systole</Kw> (heart contraction), the thick <Kw>cardiac muscle</Kw> contracts forcefully.
+                        </>
+                      ),
+                  },
+                  {
+                    role: 'step2',
+                    text:
+                      lang === 'zh' ? (
+                        <>
+                          这使得<Kw>心室容积急剧缩小</Kw>，强烈挤压腔内几乎不可压缩的血液。
+                        </>
+                      ) : (
+                        <>
+                          This sharply <Kw>decreases the ventricular volume</Kw> and compresses the nearly incompressible blood inside the chambers.
+                        </>
+                      ),
+                  },
+                  {
+                    role: 'step3',
+                    text:
+                      lang === 'zh' ? (
+                        <>
+                          因此，血液对心室壁和血管壁产生极大的<Kw>压强</Kw>（<Kw>高压</Kw>），从而推开<Kw>动脉瓣</Kw>并将血液强势泵入<Kw>动脉</Kw>。
+                        </>
+                      ) : (
+                        <>
+                          Consequently, <Kw>high hydrostatic pressure</Kw> is generated against the ventricular walls, forcing open the <Kw>semilunar valves</Kw> and pumping blood into the <Kw>arteries</Kw>.
+                        </>
+                      ),
+                  },
+                ],
+              },
             },
           ]}
         />
@@ -3112,10 +3232,50 @@ export const BloodCirculationModule: React.FC<BloodCirculationModuleProps> = ({
                   '心脏细胞会直接在心房、心室处进行物质交换吗？为什么？',
                   'Do cardiac muscle cells exchange oxygen and nutrients directly with blood inside the atria and ventricles? Why?'
                 ),
-                answer: t(
-                  '不会。因为心房、心室壁非常厚（尤其是心室由多层厚实心肌构成），且心室内血液流速快，氧气和营养无法直接穿透厚壁送达深层心肌细胞。心脏细胞必须依靠专门的“冠状循环”（冠状动脉分支成的毛细血管网）来进行物质交换。',
-                  'No. The walls of the atria and ventricles are very thick (especially the muscular ventricular walls), and blood flows too rapidly through the chambers for oxygen and nutrients to diffuse directly into deep muscle layers. Cardiac cells therefore rely on the dedicated coronary circulation (capillary network branching from the coronary arteries).'
-                ),
+                structuredAnswer: {
+                  framework: 'claim',
+                  steps: [
+                    {
+                      role: 'step1',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            <Kw>不会</Kw>，心脏细胞不能直接与心房、心室腔内的血液进行物质交换。
+                          </>
+                        ) : (
+                          <>
+                            <Kw>No</Kw>, cardiac muscle cells do not exchange substances directly with the blood inside the atria and ventricles.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step2',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            因为心房和心室壁<Kw>非常厚</Kw>（尤其是心室由多层厚实心肌构成），且心腔内<Kw>血液流速极快</Kw>。
+                          </>
+                        ) : (
+                          <>
+                            This is because the atrial and ventricular walls are <Kw>very thick</Kw> (especially the muscular ventricular walls), and blood flows <Kw>too rapidly</Kw> through the heart chambers.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step3',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            氧气和营养物质无法直接<Kw>扩散</Kw>穿透厚壁送达深层心肌，因此心脏必须依靠专门的<Kw>冠状循环</Kw>（由<Kw>冠状动脉</Kw>分支形成的<Kw>毛细血管网</Kw>）来滋养心肌细胞。
+                          </>
+                        ) : (
+                          <>
+                            Oxygen and nutrients cannot <Kw>diffuse</Kw> directly through the thick walls to reach deep muscle layers, so cardiac cells rely on the dedicated <Kw>coronary circulation</Kw> (a <Kw>capillary network</Kw> branching from the <Kw>coronary arteries</Kw>).
+                          </>
+                        ),
+                    },
+                  ],
+                },
               },
             ]}
           />
@@ -3212,10 +3372,50 @@ export const BloodCirculationModule: React.FC<BloodCirculationModuleProps> = ({
                 '血液需要在血管中流动的主要原因有哪些？',
                 'What are the main reasons blood must circulate continuously within blood vessels?'
               ),
-              answer: t(
-                '① 将消化吸收的营养物质和肺泡吸入的氧气运送到全身各组织细胞；② 将细胞代谢产生的二氧化碳、尿素等废物运送到肺、肾脏等排泄器官排出体外；③ 运输免疫细胞、血小板等参与防御和止血；④ 封闭式血管管道可减少血液与外界接触，降低病原体侵入风险。',
-                '① Transports digested nutrients (glucose, amino acids) and oxygen from the alveoli to all body tissue cells; ② Transports metabolic waste (carbon dioxide, urea) to excretory organs such as the lungs and kidneys; ③ Carries leucocytes and platelets for immunity and blood clotting; ④ A closed vascular system limits exposure to the external environment and reduces pathogen entry.'
-              ),
+              structuredAnswer: {
+                framework: 'concept',
+                steps: [
+                  {
+                    role: 'step1',
+                    text:
+                      lang === 'zh' ? (
+                        <>
+                          人体属于<Kw>封闭式循环系统</Kw>，血液必须在血管中持续流动以维持生命活动。
+                        </>
+                      ) : (
+                        <>
+                          Humans have a <Kw>closed circulatory system</Kw> in which blood must circulate continuously to sustain life.
+                        </>
+                      ),
+                  },
+                  {
+                    role: 'step2',
+                    text:
+                      lang === 'zh' ? (
+                        <>
+                          流动的血液一方面将消化吸收的<Kw>营养物质</Kw>和肺部吸入的<Kw>氧气</Kw>运送到全身组织细胞，另一方面将代谢产生的<Kw>二氧化碳</Kw>、<Kw>尿素</Kw>等废物运往肺和肾脏排出体外。
+                        </>
+                      ) : (
+                        <>
+                          Circulating blood delivers digested <Kw>nutrients</Kw> and <Kw>oxygen</Kw> from the alveoli to all body tissue cells, while carrying metabolic waste such as <Kw>carbon dioxide</Kw> and <Kw>urea</Kw> to the lungs and kidneys for excretion.
+                        </>
+                      ),
+                  },
+                  {
+                    role: 'step3',
+                    text:
+                      lang === 'zh' ? (
+                        <>
+                          此外，血液还能运输<Kw>白细胞</Kw>和<Kw>血小板</Kw>参与免疫防御与凝血止血，而封闭的血管管道可减少血液与外界接触，降低<Kw>病原体侵入</Kw>的风险。
+                        </>
+                      ) : (
+                        <>
+                          In addition, it transports <Kw>leucocytes</Kw> and <Kw>platelets</Kw> for immunity and blood clotting, while the closed vessels limit external exposure and reduce the risk of <Kw>pathogen entry</Kw>.
+                        </>
+                      ),
+                  },
+                ],
+              },
             },
             {
               id: 'q2',
@@ -3223,10 +3423,50 @@ export const BloodCirculationModule: React.FC<BloodCirculationModuleProps> = ({
                 '试列表比较三种血管（动脉、静脉、毛细血管）的结构特点与功能的差异。',
                 'Compare the structural features and functions of arteries, veins and blood capillaries.'
               ),
-              answer: t(
-                '动脉：管壁厚、弹性大、无瓣膜、血压高、将血液从心脏送往全身；静脉：管壁较薄、弹性小、有单向瓣膜防倒流、血压低、将血液从全身送回心脏；毛细血管：管壁极薄仅一层上皮细胞、连通动脉与静脉、血流最慢，是气体与营养物质交换的主要场所。',
-                'Arteries: thick muscular & elastic walls, narrow lumen, no valves (except semilunar valves at exits), high blood pressure, carry blood away from the heart. Veins: thinner walls, less elastic tissue, wide lumen, one-way valves to prevent backflow, low blood pressure, return blood to the heart. Blood capillaries: one-cell-thick wall, link arterioles and venules, slowest blood flow, main site for diffusion of gases, nutrients and waste.'
-              ),
+              structuredAnswer: {
+                framework: 'concept',
+                steps: [
+                  {
+                    role: 'step1',
+                    text:
+                      lang === 'zh' ? (
+                        <>
+                          三种血管均体现“结构与功能相适应”的原则：<Kw>动脉</Kw>离心输血、<Kw>静脉</Kw>回心输血、<Kw>毛细血管</Kw>连通二者进行交换。
+                        </>
+                      ) : (
+                        <>
+                          All three blood vessels show structure adapted to function: <Kw>arteries</Kw> carry blood away from the heart, <Kw>veins</Kw> return blood to the heart, and <Kw>blood capillaries</Kw> link them for exchange.
+                        </>
+                      ),
+                  },
+                  {
+                    role: 'step2',
+                    text:
+                      lang === 'zh' ? (
+                        <>
+                          结构上，动脉<Kw>管壁厚、弹性大、血压高</Kw>且无瓣膜；静脉<Kw>管壁较薄、弹性小、血压低</Kw>且具<Kw>单向瓣膜</Kw>；毛细血管<Kw>管壁仅一层上皮细胞</Kw>且<Kw>血流最慢</Kw>。
+                        </>
+                      ) : (
+                        <>
+                          Structurally, arteries have <Kw>thick muscular and elastic walls</Kw>, a <Kw>narrow lumen</Kw> and <Kw>high blood pressure</Kw> with no valves; veins have <Kw>thinner walls</Kw>, a <Kw>wide lumen</Kw>, <Kw>low blood pressure</Kw> and <Kw>one-way valves</Kw>; capillaries have a <Kw>one-cell-thick wall</Kw> and the <Kw>slowest blood flow</Kw>.
+                        </>
+                      ),
+                  },
+                  {
+                    role: 'step3',
+                    text:
+                      lang === 'zh' ? (
+                        <>
+                          因此，动脉能承受高压冲击，静脉瓣膜可<Kw>防止血液倒流</Kw>，而毛细血管极薄的管壁与缓慢流速最有利于气体和营养物质的<Kw>扩散交换</Kw>。
+                        </>
+                      ) : (
+                        <>
+                          Thus, arteries withstand high pressure, venous valves <Kw>prevent backflow</Kw>, and the thin wall and slow flow in capillaries maximise time and efficiency for <Kw>diffusion</Kw> of gases, nutrients and waste.
+                        </>
+                      ),
+                  },
+                ],
+              },
             },
             {
               id: 'q3',
@@ -3234,18 +3474,98 @@ export const BloodCirculationModule: React.FC<BloodCirculationModuleProps> = ({
                 '描述心脏的结构，并写出它的主要功能与结构特点。',
                 'Describe the structure of the human heart, its main function and key structural adaptations.'
               ),
-              answer: t(
-                '心脏由心肌构成，分为左心房、右心房、左心室、右心室四个腔室。心房连静脉、心室连动脉；房室之间有房室瓣，心室与动脉之间有动脉瓣，确保血液单向流动；左右心之间被厚实心肌隔开，使充氧血与缺氧血不混合。主要功能是通过周期性收缩与舒张为血液循环提供动力。',
-                'The heart is made of cardiac muscle and divided into four chambers: right atrium, right ventricle, left atrium and left ventricle. Atria connect to veins while ventricles connect to arteries. Atrioventricular valves (tricuspid and bicuspid) and semilunar valves ensure one-way blood flow. A thick muscular septum separates the left and right sides so oxygenated and deoxygenated blood do not mix. Its main function is to pump blood continuously via rhythmic systole and diastole.'
-              ),
+              structuredAnswer: {
+                framework: 'concept',
+                steps: [
+                  {
+                    role: 'step1',
+                    text:
+                      lang === 'zh' ? (
+                        <>
+                          心脏由<Kw>心肌</Kw>构成，分为<Kw>左心房、右心房、左心室、右心室</Kw>四个腔室，遵循“房连静脉、室连动脉”的规律。
+                        </>
+                      ) : (
+                        <>
+                          The heart is made of <Kw>cardiac muscle</Kw> and divided into four chambers—<Kw>right atrium, right ventricle, left atrium and left ventricle</Kw>—with atria connected to veins and ventricles to arteries.
+                        </>
+                      ),
+                  },
+                  {
+                    role: 'step2',
+                    text:
+                      lang === 'zh' ? (
+                        <>
+                          心房与心室间有<Kw>房室瓣</Kw>，心室与动脉间有<Kw>动脉瓣（半月瓣）</Kw>，左右心之间由厚实的<Kw>心肌间隔</Kw>完全隔开。
+                        </>
+                      ) : (
+                        <>
+                          <Kw>Atrioventricular valves</Kw> (tricuspid and bicuspid) lie between the atria and ventricles, <Kw>semilunar valves</Kw> guard the artery exits, and a thick muscular <Kw>septum</Kw> completely separates the left and right sides.
+                        </>
+                      ),
+                  },
+                  {
+                    role: 'step3',
+                    text:
+                      lang === 'zh' ? (
+                        <>
+                          这些瓣膜确保血液<Kw>单向流动</Kw>不倒流，间隔防止<Kw>充氧血与缺氧血混合</Kw>，而心脏通过周期性的<Kw>收缩与舒张</Kw>为全身血液循环提供动力。
+                        </>
+                      ) : (
+                        <>
+                          These valves ensure <Kw>one-way blood flow</Kw>, the septum prevents <Kw>oxygenated and deoxygenated blood from mixing</Kw>, and rhythmic <Kw>systole and diastole</Kw> provide the pumping force for continuous circulation.
+                        </>
+                      ),
+                  },
+                ],
+              },
             },
             {
               id: 'q4',
               question: t('描述脉搏的特点。', 'Describe the characteristics of a pulse.'),
-              answer: t(
-                '脉搏是心脏跳动将血液推入动脉时，使动脉壁产生的节律性跳动；可在手腕或颈部浅表动脉处触摸到；正常情况下脉搏次数与心率相同，通过测量脉搏频率、节律和强弱可初步评估心脏与血液循环状况。',
-                'A pulse is the rhythmic expansion and recoil of an arterial wall each time the heart pumps blood into the arteries. It can be felt at superficial arteries in the wrist or neck. Normally, pulse rate equals heart rate; measuring pulse rate, rhythm and strength helps assess cardiovascular health.'
-              ),
+              structuredAnswer: {
+                framework: 'cause',
+                steps: [
+                  {
+                    role: 'step1',
+                    text:
+                      lang === 'zh' ? (
+                        <>
+                          心脏每次收缩将血液强势泵入<Kw>动脉</Kw>时，会引起动脉内血压周期性升高。
+                        </>
+                      ) : (
+                        <>
+                          Each time the heart contracts and pumps blood into the <Kw>arteries</Kw>, arterial pressure rises rhythmically.
+                        </>
+                      ),
+                  },
+                  {
+                    role: 'step2',
+                    text:
+                      lang === 'zh' ? (
+                        <>
+                          这使富有弹性的<Kw>动脉壁</Kw>产生节律性的扩张与回弹，即<Kw>脉搏</Kw>，可在手腕或颈部的<Kw>浅表动脉</Kw>处触摸到。
+                        </>
+                      ) : (
+                        <>
+                          This causes the elastic <Kw>arterial wall</Kw> to expand and recoil rhythmically as a <Kw>pulse</Kw>, which can be felt at <Kw>superficial arteries</Kw> in the wrist or neck.
+                        </>
+                      ),
+                  },
+                  {
+                    role: 'step3',
+                    text:
+                      lang === 'zh' ? (
+                        <>
+                          正常情况下<Kw>脉搏次数等于心率</Kw>，因此测量脉搏的频率、节律和强弱可初步评估心脏与血液循环的健康状况。
+                        </>
+                      ) : (
+                        <>
+                          Normally, <Kw>pulse rate equals heart rate</Kw>, so measuring pulse rate, rhythm and strength helps assess cardiovascular health.
+                        </>
+                      ),
+                  },
+                ],
+              },
             },
           ]}
         />

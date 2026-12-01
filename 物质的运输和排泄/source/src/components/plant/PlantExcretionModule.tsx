@@ -4,7 +4,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { usePresentation } from '../../context/PresentationContext';
 import { PlantFocusPart } from '../../types';
 import { StepReveal } from '../StepReveal';
-import { QuizCard } from '../CollapsibleCard';
+import { Kw, QuizCard } from '../CollapsibleCard';
 
 interface PlantExcretionModuleProps {
   onFocusChange: (part: PlantFocusPart) => void;
@@ -245,10 +245,62 @@ export const PlantExcretionModule: React.FC<PlantExcretionModuleProps> = ({ onFo
                   '简述人类与植物在代谢废物排泄方面的相同之处和不同之处。',
                   'Briefly describe the similarities and differences between humans and plants in excreting metabolic waste products.'
                 ),
-                answer: t(
-                  '相同之处：① 都需要排出细胞代谢过程中产生的废物（如二氧化碳和多余水分）以维持正常生命活动；② 排泄策略都可归纳为直接排到外界、暂时储存后排出、以及转化为分泌物排出三种方式。不同之处：① 人类拥有复杂且专门的排泄系统与器官（如肾脏为主的泌尿系统、肺、汗腺、肝脏），排泄效率高且会产生大量尿素等含氮废物；② 植物没有专门的排泄系统，依赖气孔/皮孔扩散气体、蒸腾排水、将草酸盐等存入液泡随落叶或树皮脱落排出，或转化成树脂、乳汁、单宁等兼具防御功能的分泌物排出。',
-                  'Similarities: 1) Both must eliminate metabolic waste products (such as carbon dioxide and excess water) to maintain normal life processes. 2) Both employ three general strategies: direct release, temporary storage followed by removal, and conversion into secretions. Differences: 1) Humans possess complex, specialised excretory organs and systems (kidneys/urinary system, lungs, sweat glands, liver) with rapid excretion and abundant nitrogenous waste such as urea. 2) Plants lack a specialised excretory system, relying instead on diffusion through stomata/lenticels, transpiration of water vapour, storing calcium oxalate crystals in vacuoles to be shed with leaves/bark, or secreting resins, latex, and tannins that also serve defensive roles.'
-                ),
+                structuredAnswer: {
+                  framework: 'concept',
+                  steps: [
+                    {
+                      role: 'step1',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            相同之处在于，人类与植物都需要排出细胞代谢产生的<Kw>代谢废物</Kw>（如二氧化碳和多余水分）以维持生命活动，且排泄策略均可归纳为
+                            <Kw>直接排出</Kw>、<Kw>储存后排出</Kw>与<Kw>转化为分泌物排出</Kw>三种方式。
+                          </>
+                        ) : (
+                          <>
+                            In terms of similarities, both humans and plants must eliminate{' '}
+                            <Kw>metabolic waste products</Kw> (such as carbon dioxide and excess water) to
+                            maintain life processes, using three main strategies: <Kw>direct release</Kw>,{' '}
+                            <Kw>temporary storage before elimination</Kw>, and <Kw>secretion</Kw>.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step2',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            不同之处在于，人类拥有复杂且专门的<Kw>排泄系统与器官</Kw>（如肾脏为主的泌尿系统、肺、汗腺和肝脏），代谢旺盛、排泄效率高，并会产生大量
+                            <Kw>尿素</Kw>等含氮废物。
+                          </>
+                        ) : (
+                          <>
+                            In contrast, humans possess complex, <Kw>specialised excretory organs and systems</Kw>{' '}
+                            (kidneys/urinary system, lungs, sweat glands, and liver) with rapid excretion and
+                            abundant nitrogenous waste such as <Kw>urea</Kw>.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step3',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            而植物<Kw>没有专门的排泄系统</Kw>，主要依赖<Kw>气孔</Kw>与<Kw>皮孔</Kw>扩散气体、
+                            <Kw>蒸腾作用</Kw>排水，将草酸盐等存入<Kw>液泡</Kw>随落叶或树皮脱落排出，或转化为树脂、乳汁、单宁等兼具防御功能的分泌物排出。
+                          </>
+                        ) : (
+                          <>
+                            Plants, however, have <Kw>no specialised excretory system</Kw>; instead, they release
+                            gases via <Kw>stomata</Kw> and <Kw>lenticels</Kw>, lose excess water through{' '}
+                            <Kw>transpiration</Kw>, store insoluble wastes like calcium oxalate in{' '}
+                            <Kw>vacuoles</Kw> to be shed with leaves or bark, or convert them into defensive
+                            secretions such as resins, latex, and tannins.
+                          </>
+                        ),
+                    },
+                  ],
+                },
               },
             ]}
           />

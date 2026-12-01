@@ -4,7 +4,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { usePresentation } from '../../context/PresentationContext';
 import { PlantFocusPart } from '../../types';
 import { StepReveal } from '../StepReveal';
-import { QuizCard, ThinkCard } from '../CollapsibleCard';
+import { Kw, QuizCard, ThinkCard } from '../CollapsibleCard';
 
 interface PlantTransportModuleProps {
   onFocusChange: (part: PlantFocusPart) => void;
@@ -296,10 +296,58 @@ export const PlantTransportModule: React.FC<PlantTransportModuleProps> = ({ onFo
                   '为什么维管束在双子叶植物的茎中会呈规律的环状分布？',
                   'Why are vascular bundles arranged in a regular ring in dicotyledonous stems?'
                 ),
-                answer: t(
-                  '① 双子叶植物茎中的形成层也呈环状分布，位于木质部与韧皮部之间，环状排列使形成层能均匀地向内产生新木质部、向外产生新韧皮部，从而实现茎的加粗生长；② 环状排列构成的圆筒状木质部支撑力更强，能有效抗弯曲、支撑高大枝叶（类似空心钢管力学原理），也方便营养与水分向四周叶片均匀输送。',
-                  '1) The vascular cambium between the xylem and phloem also forms a continuous ring, allowing uniform cell division to produce new xylem inward and new phloem outward for secondary thickening (growth in girth). 2) A cylindrical ring of lignified xylem provides greater mechanical strength and resistance to bending (similar to a hollow steel tube), supporting tall branches and distributing water and nutrients evenly to leaves in all directions.'
-                ),
+                structuredAnswer: {
+                  framework: 'concept',
+                  steps: [
+                    {
+                      role: 'step1',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            双子叶植物茎的维管束由内侧<Kw>木质部</Kw>、外侧<Kw>韧皮部</Kw>以及介于两者之间的
+                            <Kw>形成层</Kw>共同组成，三者呈规律的<Kw>环状排列</Kw>。
+                          </>
+                        ) : (
+                          <>
+                            In dicotyledonous stems, vascular bundles consist of inner <Kw>xylem</Kw>, outer{' '}
+                            <Kw>phloem</Kw>, and a <Kw>vascular cambium</Kw> between them arranged in a regular{' '}
+                            <Kw>ring</Kw>.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step2',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            由于形成层连成完整圆环，它能均匀地向内分裂产生新木质部、向外分裂产生新韧皮部，从而实现茎的
+                            <Kw>加粗生长</Kw>（次生生长）。
+                          </>
+                        ) : (
+                          <>
+                            Because the vascular cambium forms a continuous ring, it divides uniformly to produce
+                            new xylem inward and new phloem outward for <Kw>secondary thickening</Kw> (growth in
+                            girth).
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step3',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            同时，环状排列形成的圆筒状木质部能提供更强的<Kw>机械支撑力</Kw>与抗弯曲能力以支撑高大枝叶，并便于水分与养分向四周叶片均匀输送。
+                          </>
+                        ) : (
+                          <>
+                            In addition, this cylindrical ring of lignified xylem provides stronger{' '}
+                            <Kw>mechanical support</Kw> and resistance to bending for tall branches while
+                            distributing water and nutrients evenly to leaves in all directions.
+                          </>
+                        ),
+                    },
+                  ],
+                },
               },
             ]}
           />
@@ -912,10 +960,58 @@ export const PlantTransportModule: React.FC<PlantTransportModuleProps> = ({ onFo
                   '比较木质部和韧皮部在物质运输中的功能与运输方向的不同。',
                   'Compare the functions and directions of transport in xylem and phloem.'
                 ),
-                answer: t(
-                  '木质部（主要由死细胞构成导管）：功能是运输水分和矿物质，运输方向为单向向上（从根部运往茎和叶）。韧皮部（主要由活细胞构成筛管）：功能是运输光合作用制造的养分（如蔗糖等有机物），运输方向为双向（可从叶片运往根等器官储存，也可从储存部位调运至生长部位）。',
-                  'Xylem (vessels made of dead cells): transports water and mineral salts unidirectionally upwards (from roots to stems and leaves). Phloem (sieve tubes made of living cells): carries out translocation of organic substances produced by photosynthesis (such as sucrose and amino acids) bidirectionally (from leaves to roots/storage organs, or from storage organs to growing regions).'
-                ),
+                structuredAnswer: {
+                  framework: 'concept',
+                  steps: [
+                    {
+                      role: 'step1',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            植物维管束中的<Kw>木质部</Kw>主要由死细胞构成<Kw>导管</Kw>，而<Kw>韧皮部</Kw>主要由活细胞构成
+                            <Kw>筛管</Kw>，二者在功能与运输方向上明显不同。
+                          </>
+                        ) : (
+                          <>
+                            In plant vascular bundles, <Kw>xylem</Kw> consists mainly of dead{' '}
+                            <Kw>xylem vessels</Kw> whereas <Kw>phloem</Kw> consists of living{' '}
+                            <Kw>sieve tubes</Kw>, and they differ in both function and direction of transport.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step2',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            木质部负责运输<Kw>水分和矿物质</Kw>，运输方向为<Kw>单向向上</Kw>（从根部运往茎和叶）。
+                          </>
+                        ) : (
+                          <>
+                            Xylem transports <Kw>water and mineral salts</Kw> <Kw>unidirectionally upwards</Kw>{' '}
+                            from the roots to the stems and leaves.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step3',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            相反，韧皮部负责运输光合作用制造的<Kw>有机物</Kw>（如蔗糖等养分），运输方向为
+                            <Kw>双向运输</Kw>（既可从叶片运往根等储存器官，也可从储存部位运往生长部位）。
+                          </>
+                        ) : (
+                          <>
+                            In contrast, phloem carries out <Kw>translocation</Kw> of{' '}
+                            <Kw>organic substances</Kw> (such as sucrose and amino acids){' '}
+                            <Kw>bidirectionally</Kw>, moving them from leaves to roots or storage organs and from
+                            storage organs to growing regions.
+                          </>
+                        ),
+                    },
+                  ],
+                },
               },
               {
                 id: 'pq2',
@@ -930,10 +1026,57 @@ export const PlantTransportModule: React.FC<PlantTransportModuleProps> = ({ onFo
                   { key: 'd', label: t('韧皮部取代木质部完成水分运输。', 'Phloem replaces xylem to transport water upwards.') },
                 ],
                 correctOption: 'b',
-                answer: t(
-                  '选 b)。在植物水分运输的三大动力中，叶片蒸腾作用产生的蒸腾牵引力（拉力）才是最主要的动力；即使根压因根部受损几乎为零，只要叶片蒸腾作用仍在进行且木质部水柱连续，蒸腾拉力依然能将水分不断拉向叶片。',
-                  'Answer: b). Among the three driving forces of water transport in plants, transpiration pull generated by evaporation of water vapour from the leaves is the main force. Even when root pressure is nearly zero, as long as transpiration continues and the water column in the xylem remains unbroken, transpiration pull can still draw water up to the leaves.'
-                ),
+                structuredAnswer: {
+                  framework: 'cause',
+                  steps: [
+                    {
+                      role: 'step1',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            选 b)。在植物水分运输的三大动力中，叶片<Kw>蒸腾作用</Kw>产生的<Kw>蒸腾牵引力</Kw>（拉力）是最主要的向上动力，而非根压。
+                          </>
+                        ) : (
+                          <>
+                            Answer: b). Among the three driving forces of water transport in plants,{' '}
+                            <Kw>transpiration pull</Kw> generated by <Kw>transpiration</Kw> in the leaves is the
+                            primary upward force rather than root pressure.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step2',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            当叶片水分不断经气孔蒸散到空气中时，会在木质部导管内产生持续的负压拉力，牵引连续的
+                            <Kw>水柱</Kw>沿导管向上移动。
+                          </>
+                        ) : (
+                          <>
+                            As water vapour continually evaporates from the leaves through the stomata, a
+                            continuous pulling force draws the unbroken <Kw>water column</Kw> upwards through the{' '}
+                            <Kw>xylem vessels</Kw>.
+                          </>
+                        ),
+                    },
+                    {
+                      role: 'step3',
+                      text:
+                        lang === 'zh' ? (
+                          <>
+                            因此，即使根部受损导致<Kw>根压</Kw>几乎为零，只要蒸腾作用仍在进行且木质部水柱保持连续，叶片依然可以持续获得水分。
+                          </>
+                        ) : (
+                          <>
+                            Therefore, even when root damage reduces <Kw>root pressure</Kw> to nearly zero, the
+                            leaves can still receive water as long as transpiration continues and the xylem water
+                            column remains intact.
+                          </>
+                        ),
+                    },
+                  ],
+                },
               },
             ]}
           />
