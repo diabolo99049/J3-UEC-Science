@@ -9,6 +9,7 @@ import {
   Microscope,
   XCircle,
 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export interface QuizQuestionItem {
   id: string;
@@ -26,6 +27,7 @@ interface DiscoveryCardProps {
 
 export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({ title, subtitle, children }) => {
   const [open, setOpen] = useState(false);
+  const { t } = useLanguage();
 
   return (
     <div className="rounded-2xl border border-amber-200 bg-white shadow-xs overflow-hidden">
@@ -44,7 +46,7 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({ title, subtitle, c
           </div>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-1.5 text-base font-semibold text-amber-700 border border-amber-200 shrink-0">
-          <span>{open ? '收起内容' : '点击展开'}</span>
+          <span>{open ? t('收起内容', 'Collapse') : t('点击展开', 'Expand')}</span>
           {open ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
         </span>
       </button>
@@ -63,9 +65,11 @@ interface ThinkCardProps {
   }[];
 }
 
-export const ThinkCard: React.FC<ThinkCardProps> = ({ title = '动动脑', items }) => {
+export const ThinkCard: React.FC<ThinkCardProps> = ({ title, items }) => {
   const [open, setOpen] = useState(false);
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
+  const { t } = useLanguage();
+  const displayTitle = title ?? t('动动脑', 'Think & Discuss');
 
   const toggleAnswer = (id: string) => {
     setRevealed((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -83,14 +87,17 @@ export const ThinkCard: React.FC<ThinkCardProps> = ({ title = '动动脑', items
             <Brain className="h-5 w-5" />
           </div>
           <div>
-            <div className="text-xl font-bold text-slate-900">{title}</div>
+            <div className="text-xl font-bold text-slate-900">{displayTitle}</div>
             <div className="text-base text-slate-600">
-              共 {items.length} 道课堂思考题（先显示题目 → 点击查看参考解析）
+              {t(
+                `共 ${items.length} 道课堂思考题（先显示题目 → 点击查看参考解析）`,
+                `${items.length} discussion question${items.length > 1 ? 's' : ''} (Think first → Click to reveal suggested answer)`
+              )}
             </div>
           </div>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-1.5 text-base font-semibold text-orange-700 border border-orange-200 shrink-0">
-          <span>{open ? '收起' : '展开思考题'}</span>
+          <span>{open ? t('收起', 'Hide') : t('展开思考题', 'Show Questions')}</span>
           {open ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
         </span>
       </button>
@@ -113,12 +120,12 @@ export const ThinkCard: React.FC<ThinkCardProps> = ({ title = '动动脑', items
                     className="inline-flex items-center gap-2 rounded-xl border border-orange-300 bg-orange-50 px-4 py-2 text-base font-semibold text-orange-800 hover:bg-orange-100 transition"
                   >
                     <Eye className="h-4 w-4" />
-                    <span>{isShown ? '隐藏参考解析' : '点击查看参考解析'}</span>
+                    <span>{isShown ? t('隐藏参考解析', 'Hide Suggested Answer') : t('点击查看参考解析', 'View Suggested Answer')}</span>
                   </button>
                 </div>
                 {isShown && (
                   <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-[18px] text-slate-800 leading-relaxed animate-step-in">
-                    <span className="font-bold text-emerald-800">参考解析：</span>
+                    <span className="font-bold text-emerald-800">{t('参考解析：', 'Suggested Answer: ')}</span>
                     {item.answer}
                   </div>
                 )}
@@ -140,6 +147,7 @@ export const QuizCard: React.FC<QuizCardProps> = ({ title, questions }) => {
   const [open, setOpen] = useState(false);
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
   const [selected, setSelected] = useState<Record<string, string>>({});
+  const { t } = useLanguage();
 
   const toggleAnswer = (id: string) => {
     setRevealed((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -159,12 +167,15 @@ export const QuizCard: React.FC<QuizCardProps> = ({ title, questions }) => {
           <div>
             <div className="text-xl font-bold text-slate-900">{title}</div>
             <div className="text-base text-slate-600">
-              共 {questions.length} 题（先独立思考或作答 → 点击查看参考解析）
+              {t(
+                `共 ${questions.length} 题（先独立思考或作答 → 点击查看参考解析）`,
+                `${questions.length} question${questions.length > 1 ? 's' : ''} (Attempt first → View explanation)`
+              )}
             </div>
           </div>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-1.5 text-base font-semibold text-indigo-700 border border-indigo-200 shrink-0">
-          <span>{open ? '收起检测' : '展开检测'}</span>
+          <span>{open ? t('收起检测', 'Hide Quiz') : t('展开检测', 'Open Quiz')}</span>
           {open ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
         </span>
       </button>
@@ -228,13 +239,13 @@ export const QuizCard: React.FC<QuizCardProps> = ({ title, questions }) => {
                     className="inline-flex items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-base font-semibold text-indigo-800 hover:bg-indigo-100 transition"
                   >
                     <Eye className="h-4 w-4" />
-                    <span>{isShown ? '隐藏参考解析' : '查看参考解析'}</span>
+                    <span>{isShown ? t('隐藏参考解析', 'Hide Explanation') : t('查看参考解析', 'View Explanation')}</span>
                   </button>
                 </div>
 
                 {isShown && (
                   <div className="mt-3 rounded-xl border border-sky-200 bg-sky-50/70 p-4 text-[18px] text-slate-800 leading-relaxed animate-step-in">
-                    <span className="font-bold text-sky-900">参考解析：</span>
+                    <span className="font-bold text-sky-900">{t('参考解析：', 'Explanation: ')}</span>
                     {q.answer}
                   </div>
                 )}

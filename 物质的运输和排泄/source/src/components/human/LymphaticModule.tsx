@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRightLeft, Droplet, ShieldCheck, Truck } from 'lucide-react';
 import { usePresentation } from '../../context/PresentationContext';
+import { BiText, useLanguage } from '../../context/LanguageContext';
 import { HumanFocusPart } from '../../types';
 import { StepReveal } from '../StepReveal';
 import { QuizCard, ThinkCard } from '../CollapsibleCard';
@@ -16,19 +17,19 @@ type ImmuneSiteId = 'neck' | 'armpit' | 'groin' | 'tonsils' | 'spleen';
 const IMMUNE_SITE_INFO: Record<
   ImmuneSiteId,
   {
-    name: string;
-    subtitle: string;
+    name: BiText;
+    subtitle: BiText;
     coords: [number, number][];
     attackPaths: string[];
     badgeX: number;
     badgeY: number;
-    desc: string;
-    example: string;
+    desc: BiText;
+    example: BiText;
   }
 > = {
   neck: {
-    name: '颈部淋巴结',
-    subtitle: '头部与咽喉淋巴防线',
+    name: { zh: '颈部淋巴结', en: 'Cervical Lymph Nodes' },
+    subtitle: { zh: '头部与咽喉淋巴防线', en: 'Head & Throat Immune Defence' },
     coords: [
       [431, 270],
       [564, 270],
@@ -36,12 +37,18 @@ const IMMUNE_SITE_INFO: Record<
     attackPaths: ['M 455 150 Q 438 205 431 270', 'M 545 150 Q 560 205 564 270'],
     badgeX: 28,
     badgeY: 245,
-    desc: '颈部两侧聚集大量淋巴结，负责拦截来自口腔、鼻咽部与头面部的细菌和病毒。',
-    example: '生活实例：感冒或喉咙发炎时，颈部两侧常摸到肿大并略微压痛的淋巴结，正是免疫细胞全力作战的表现！',
+    desc: {
+      zh: '颈部两侧聚集大量淋巴结，负责拦截来自口腔、鼻咽部与头面部的细菌和病毒。',
+      en: 'Clusters of lymph nodes along both sides of the neck intercept bacteria and viruses draining from the mouth, pharynx, nasal passages, and head.',
+    },
+    example: {
+      zh: '生活实例：感冒或喉咙发炎时，颈部两侧常摸到肿大并略微压痛的淋巴结，正是免疫细胞全力作战的表现！',
+      en: 'Everyday Example: During a cold or sore throat, swollen and tender lymph nodes felt on the sides of the neck show lymphocytes and phagocytes actively fighting pathogens!',
+    },
   },
   armpit: {
-    name: '腋窝淋巴结',
-    subtitle: '上肢与胸壁淋巴防线',
+    name: { zh: '腋窝淋巴结', en: 'Axillary Lymph Nodes' },
+    subtitle: { zh: '上肢与胸壁淋巴防线', en: 'Upper Limb & Chest Defence' },
     coords: [
       [368, 404],
       [620, 404],
@@ -49,12 +56,18 @@ const IMMUNE_SITE_INFO: Record<
     attackPaths: ['M 295 620 Q 332 510 368 404', 'M 690 620 Q 654 510 620 404'],
     badgeX: 736,
     badgeY: 365,
-    desc: '腋窝处集中了大量淋巴结，专门过滤来自上肢（手臂、手掌伤口）以及胸壁组织回流的淋巴液。',
-    example: '生活实例：手指受伤感染时，腋窝处的淋巴结会启动免疫过滤，阻止病菌继续随淋巴液进入血液。',
+    desc: {
+      zh: '腋窝处集中了大量淋巴结，专门过滤来自上肢（手臂、手掌伤口）以及胸壁组织回流的淋巴液。',
+      en: 'Concentrated in the armpits, these lymph nodes filter lymph returning from the upper limbs (arms and hands) as well as the chest wall.',
+    },
+    example: {
+      zh: '生活实例：手指受伤感染时，腋窝处的淋巴结会启动免疫过滤，阻止病菌继续随淋巴液进入血液。',
+      en: 'Everyday Example: When a finger cut becomes infected, axillary lymph nodes filter and trap pathogens to stop them from entering the bloodstream.',
+    },
   },
   groin: {
-    name: '腹股沟淋巴结',
-    subtitle: '下肢与骨盆淋巴防线',
+    name: { zh: '腹股沟淋巴结', en: 'Inguinal Lymph Nodes' },
+    subtitle: { zh: '下肢与骨盆淋巴防线', en: 'Lower Limb & Pelvic Defence' },
     coords: [
       [433, 709],
       [553, 708],
@@ -62,12 +75,18 @@ const IMMUNE_SITE_INFO: Record<
     attackPaths: ['M 442 925 Q 438 820 433 709', 'M 548 925 Q 550 820 553 708'],
     badgeX: 28,
     badgeY: 688,
-    desc: '腹股沟（大腿根部两侧）分布着密集的淋巴结群，负责拦截过滤双下肢及下腹部回流淋巴液中的病原体。',
-    example: '生活实例：脚部擦伤或足部发炎时，大腿根部（腹股沟）的淋巴结会活跃增殖以清除随淋巴回流的病菌。',
+    desc: {
+      zh: '腹股沟（大腿根部两侧）分布着密集的淋巴结群，负责拦截过滤双下肢及下腹部回流淋巴液中的病原体。',
+      en: 'Densely grouped in the groin (upper thigh), these lymph nodes filter pathogens out of lymph returning from both lower limbs and the lower abdomen.',
+    },
+    example: {
+      zh: '生活实例：脚部擦伤或足部发炎时，大腿根部（腹股沟）的淋巴结会活跃增殖以清除随淋巴回流的病菌。',
+      en: 'Everyday Example: When the foot is scraped or inflamed, inguinal lymph nodes enlarge as immune cells multiply to clear pathogens carried up by the lymph.',
+    },
   },
   tonsils: {
-    name: '扁桃体（Tonsils）',
-    subtitle: '呼吸道与消化道入口哨兵',
+    name: { zh: '扁桃体（Tonsils）', en: 'Tonsils' },
+    subtitle: { zh: '呼吸道与消化道入口哨兵', en: 'Airway & Digestive Entrance Sentinels' },
     coords: [
       [465, 181],
       [532, 181],
@@ -75,23 +94,36 @@ const IMMUNE_SITE_INFO: Record<
     attackPaths: ['M 498 105 Q 478 145 465 181', 'M 502 105 Q 520 145 532 181'],
     badgeX: 736,
     badgeY: 145,
-    desc: '位于咽喉入口处的一对淋巴器官，第一时间侦测并抵御随空气或食物进入体内的病原体。',
-    example: '生活实例：细菌入侵咽喉时常引起扁桃体红肿发炎，是免疫系统发出的早期防御警报。',
+    desc: {
+      zh: '位于咽喉入口处的一对淋巴器官，第一时间侦测并抵御随空气或食物进入体内的病原体。',
+      en: 'A pair of lymphoid organs positioned at the entrance of the pharynx that detect and defend against pathogens entering with inhaled air or ingested food.',
+    },
+    example: {
+      zh: '生活实例：细菌入侵咽喉时常引起扁桃体红肿发炎，是免疫系统发出的早期防御警报。',
+      en: 'Everyday Example: Swollen, inflamed tonsils (tonsillitis) during a throat infection are an early immune defence response against invading bacteria.',
+    },
   },
   spleen: {
-    name: '脾脏（Spleen）',
-    subtitle: '人体最大的淋巴免疫器官',
+    name: { zh: '脾脏（Spleen）', en: 'Spleen' },
+    subtitle: { zh: '人体最大的淋巴免疫器官', en: 'Largest Lymphoid Organ' },
     coords: [[556, 503]],
     attackPaths: ['M 498 440 Q 530 472 556 503'],
     badgeX: 736,
     badgeY: 495,
-    desc: '位于腹腔左上方，直接过滤血液中的衰老红细胞与病原体，并储存、释放大量免疫细胞（淋巴细胞、巨噬细胞）与抗体。',
-    example: '功能亮点：既参与血液质量清理，又是制造抗体与协调全身免疫防御的核心枢纽。',
+    desc: {
+      zh: '位于腹腔左上方，直接过滤血液中的衰老红细胞与病原体，并储存、释放大量免疫细胞（淋巴细胞、巨噬细胞）与抗体。',
+      en: 'Located in the upper-left abdomen, the spleen directly filters worn-out red blood cells and pathogens from the blood while storing and releasing lymphocytes, phagocytes, and antibodies.',
+    },
+    example: {
+      zh: '功能亮点：既参与血液质量清理，又是制造抗体与协调全身免疫防御的核心枢纽。',
+      en: 'Key Role: Acts as both a blood filter and a major hub for producing antibodies and coordinating systemic immune defence.',
+    },
   },
 };
 
 export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange }) => {
   const { setTotalSteps, currentStep, presentationMode } = usePresentation();
+  const { lang, t, pick } = useLanguage();
   const [valveMode, setValveMode] = useState<'forward' | 'backflow'>('forward');
   const [exchangeMode, setExchangeMode] = useState<ExchangeFlowMode>('nutrition');
   const [linkStage, setLinkStage] = useState<LinkStage>('all');
@@ -111,36 +143,84 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
     else onFocusChange('all');
   }, [currentStep, presentationMode, onFocusChange]);
 
+  const activeSite = IMMUNE_SITE_INFO[selectedImmuneSite];
+
   return (
     <div className="space-y-6">
       {/* STEP 1: Origin of Lymphatic Circulation (3.3.1) */}
       <StepReveal step={1} accentColor="#0D9488">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-            1. 淋巴循环的起点：毛细淋巴管（3.3.1）
+            {t('1. 淋巴循环的起点：毛细淋巴管（3.3.1）', '1. Origin of Lymphatic Circulation: Lymphatic Capillaries (3.3.1)')}
           </h2>
           <span className="rounded-xl bg-teal-50 px-3 py-1 text-base font-bold text-[#0D9488]">
-            盲端起点 · 高通透性
+            {t('盲端起点 · 高通透性', 'Blind-Ended · High Permeability')}
           </span>
         </div>
 
         <p className="text-[19px] text-slate-700 leading-relaxed mb-4">
-          人体除了血液循环外，还有辅助运输系统——<strong>淋巴循环</strong>。<strong>毛细淋巴管</strong>是淋巴循环的起点，广泛分布于<strong>组织间隙</strong>中。
+          {lang === 'zh' ? (
+            <>
+              人体除了血液循环外，还有辅助运输系统——<strong>淋巴循环</strong>。<strong>毛细淋巴管</strong>是淋巴循环的起点，广泛分布于<strong>组织间隙</strong>中。
+            </>
+          ) : (
+            <>
+              Alongside the blood circulatory system, humans possess a complementary transport system — the <strong>lymphatic system</strong>. <strong>Blind-ended lymphatic capillaries</strong> are the starting point of lymphatic circulation, widely distributed in the <strong>intercellular spaces</strong>.
+            </>
+          )}
         </p>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="rounded-2xl border border-teal-200 bg-teal-50/70 p-4">
-            <div className="font-bold text-lg text-[#0D9488] mb-1.5">结构特点（对比毛细血管）</div>
+            <div className="font-bold text-lg text-[#0D9488] mb-1.5">
+              {t('结构特点（对比毛细血管）', 'Structural Features (vs Blood Capillaries)')}
+            </div>
             <ul className="list-disc pl-5 space-y-1 text-base sm:text-[17px] text-slate-700">
-              <li>一端闭合，形成<strong>盲端起点</strong>（不像毛细血管两端相通）；</li>
-              <li>同样由<strong>单层细胞</strong>构成，但拥有<strong>更高的通透性</strong>；</li>
-              <li>大分子物质（如蛋白质、脂类）极易穿透进入。</li>
+              <li>
+                {lang === 'zh' ? (
+                  <>
+                    一端闭合，形成<strong>盲端起点</strong>（不像毛细血管两端相通）；
+                  </>
+                ) : (
+                  <>
+                    Closed at one end, forming <strong>blind-ended lymphatic capillaries</strong> (unlike blood capillaries which are open at both ends);
+                  </>
+                )}
+              </li>
+              <li>
+                {lang === 'zh' ? (
+                  <>
+                    同样由<strong>单层细胞</strong>构成，但拥有<strong>更高的通透性</strong>；
+                  </>
+                ) : (
+                  <>
+                    Also made of a <strong>single layer of endothelial cells</strong>, but with <strong>higher permeability</strong>;
+                  </>
+                )}
+              </li>
+              <li>
+                {lang === 'zh' ? (
+                  <>大分子物质（如蛋白质、脂类）极易穿透进入。</>
+                ) : (
+                  <>Large molecules (such as proteins and lipids) can easily enter through overlapping cell gaps.</>
+                )}
+              </li>
             </ul>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-            <div className="font-bold text-lg text-slate-900 mb-1.5">核心回收任务</div>
+            <div className="font-bold text-lg text-slate-900 mb-1.5">
+              {t('核心回收任务', 'Core Drainage & Transport Role')}
+            </div>
             <p className="text-base sm:text-[17px] text-slate-700">
-              负责回收组织间隙中<strong>多余的组织液</strong>、部分代谢废物，以及小肠绒毛处吸收的不溶于水的<strong>脂类</strong>物质。
+              {lang === 'zh' ? (
+                <>
+                  负责回收组织间隙中<strong>多余的组织液</strong>、部分代谢废物，以及小肠绒毛处吸收的不溶于水的<strong>脂类</strong>物质。
+                </>
+              ) : (
+                <>
+                  Drains <strong>excess tissue fluid</strong> and some metabolic wastes from intercellular spaces, and transports water-insoluble <strong>lipids</strong> absorbed via <strong>lacteals</strong> in the villi of the small intestine.
+                </>
+              )}
             </p>
           </div>
         </div>
@@ -150,7 +230,7 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
       <StepReveal step={2} accentColor="#0D9488">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-            2. 淋巴管结构与淋巴液成分
+            {t('2. 淋巴管结构与淋巴液成分', '2. Lymphatic Vessel Structure & Composition of Lymph')}
           </h2>
           <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 text-sm font-bold">
             <button
@@ -160,7 +240,7 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
                 valveMode === 'forward' ? 'bg-[#0D9488] text-white' : 'text-slate-700 hover:bg-white'
               }`}
             >
-              正常单向回流（瓣膜开放）
+              {t('正常单向回流（瓣膜开放）', 'Normal Forward Flow (Valves Open)')}
             </button>
             <button
               type="button"
@@ -169,7 +249,7 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
                 valveMode === 'backflow' ? 'bg-rose-600 text-white' : 'text-slate-700 hover:bg-white'
               }`}
             >
-              模拟尝试倒流（瓣膜关闭拦截）
+              {t('模拟尝试倒流（瓣膜关闭拦截）', 'Simulate Backflow (Valves Close)')}
             </button>
           </div>
         </div>
@@ -179,7 +259,7 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
             <div className="relative aspect-square w-full max-w-[420px] mx-auto overflow-hidden rounded-xl bg-white">
               <img
                 src="./images/lymphatic-valve.png"
-                alt="图 3-12：毛细淋巴管盲端与单向瓣膜图"
+                alt={t('图 3-12：毛细淋巴管盲端与单向瓣膜图', 'Fig. 3-12: Blind-ended lymphatic capillary and one-way valves')}
                 className="absolute inset-0 h-full w-full object-contain mix-blend-multiply select-none pointer-events-none"
               />
               <svg viewBox="0 0 1000 1000" className="absolute inset-0 h-full w-full select-none">
@@ -193,9 +273,23 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
                   </filter>
                 </defs>
 
-                <rect x="140" y="135" width="720" height="58" rx="14" fill="#0F766E" />
-                <text x="500" y="173" textAnchor="middle" fill="#FFFFFF" fontSize="29" fontWeight="bold">
-                  图 3-12：毛细淋巴管盲端与单向瓣膜
+                <rect
+                  x={lang === 'en' ? 80 : 140}
+                  y="135"
+                  width={lang === 'en' ? 840 : 720}
+                  height="58"
+                  rx="14"
+                  fill="#0F766E"
+                />
+                <text
+                  x="500"
+                  y="173"
+                  textAnchor="middle"
+                  fill="#FFFFFF"
+                  fontSize={lang === 'en' ? 24 : 29}
+                  fontWeight="bold"
+                >
+                  {t('图 3-12：毛细淋巴管盲端与单向瓣膜', 'Fig. 3-12: Blind-Ended Lymphatic Capillary & One-Way Valves')}
                 </text>
 
                 {valveMode === 'forward' ? (
@@ -223,13 +317,41 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
                         </circle>
                       </g>
                     ))}
-                    <rect x="36" y="790" width="380" height="54" rx="12" fill="#0F766E" />
-                    <text x="226" y="826" textAnchor="middle" fill="#FFFFFF" fontSize="26" fontWeight="bold">
-                      盲端（内皮细胞缝隙渗入）
+                    <rect
+                      x={lang === 'en' ? 24 : 36}
+                      y="790"
+                      width={lang === 'en' ? 430 : 380}
+                      height="54"
+                      rx="12"
+                      fill="#0F766E"
+                    />
+                    <text
+                      x={lang === 'en' ? 239 : 226}
+                      y="826"
+                      textAnchor="middle"
+                      fill="#FFFFFF"
+                      fontSize={lang === 'en' ? 21 : 26}
+                      fontWeight="bold"
+                    >
+                      {t('盲端（内皮细胞缝隙渗入）', 'Blind End (Fluid Enters via Gaps)')}
                     </text>
-                    <rect x="495" y="790" width="465" height="54" rx="12" fill="#0D9488" />
-                    <text x="727" y="826" textAnchor="middle" fill="#FFFFFF" fontSize="26" fontWeight="bold">
-                      瓣膜开放 → 淋巴液单向汇流
+                    <rect
+                      x={lang === 'en' ? 480 : 495}
+                      y="790"
+                      width={lang === 'en' ? 496 : 465}
+                      height="54"
+                      rx="12"
+                      fill="#0D9488"
+                    />
+                    <text
+                      x={lang === 'en' ? 728 : 727}
+                      y="826"
+                      textAnchor="middle"
+                      fill="#FFFFFF"
+                      fontSize={lang === 'en' ? 21 : 26}
+                      fontWeight="bold"
+                    >
+                      {t('瓣膜开放 → 淋巴液单向汇流', 'Valves Open → One-Way Lymph Flow')}
                     </text>
                   </g>
                 ) : (
@@ -245,9 +367,23 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
                         </animateMotion>
                       </circle>
                     ))}
-                    <rect x="150" y="790" width="700" height="56" rx="12" fill="#BE123C" />
-                    <text x="500" y="827" textAnchor="middle" fill="#FFFFFF" fontSize="26" fontWeight="bold">
-                      单向瓣膜受反向压力紧闭，彻底阻止淋巴液倒流！
+                    <rect
+                      x={lang === 'en' ? 75 : 150}
+                      y="790"
+                      width={lang === 'en' ? 850 : 700}
+                      height="56"
+                      rx="12"
+                      fill="#BE123C"
+                    />
+                    <text
+                      x="500"
+                      y="827"
+                      textAnchor="middle"
+                      fill="#FFFFFF"
+                      fontSize={lang === 'en' ? 22 : 26}
+                      fontWeight="bold"
+                    >
+                      {t('单向瓣膜受反向压力紧闭，彻底阻止淋巴液倒流！', 'One-Way Valves Snap Shut to Prevent Backflow of Lymph!')}
                     </text>
                   </g>
                 )}
@@ -259,10 +395,18 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
             <div className="rounded-xl border border-teal-200 bg-teal-50/70 p-4">
               <strong className="text-[#0D9488] flex items-center gap-1.5">
                 <Droplet className="h-5 w-5" />
-                <span>淋巴液（Lymph）的来源与成分</span>
+                <span>{t('淋巴液（Lymph）的来源与成分', 'Origin & Composition of Lymph')}</span>
               </strong>
               <p className="mt-1.5 text-base sm:text-[17px]">
-                组织液进入毛细淋巴管后即成为<strong>淋巴液</strong>，呈透明或略带淡黄色。包含：<strong>水、蛋白质、脂类、白细胞和其他细胞碎片</strong>（<strong>不含红细胞</strong>）。
+                {lang === 'zh' ? (
+                  <>
+                    组织液进入毛细淋巴管后即成为<strong>淋巴液</strong>，呈透明或略带淡黄色。包含：<strong>水、蛋白质、脂类、白细胞和其他细胞碎片</strong>（<strong>不含红细胞</strong>）。
+                  </>
+                ) : (
+                  <>
+                    Once tissue fluid enters lymphatic capillaries, it is called <strong>lymph</strong> — a clear or pale-yellow fluid containing <strong>water, dissolved proteins, lipids, white blood cells (lymphocytes), and cell debris</strong> (with <strong>no red blood cells</strong>).
+                  </>
+                )}
               </p>
             </div>
             <div
@@ -272,10 +416,16 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
                   : 'border-slate-200 bg-slate-50'
               }`}
             >
-              <strong>防倒流机制：</strong>
+              <strong>{t('防倒流机制：', 'Anti-Backflow Mechanism: ')}</strong>
               {valveMode === 'forward'
-                ? '淋巴管内壁具有单向瓣膜结构，当液体顺向推进时瓣膜向内敞开，确保淋巴液顺畅汇向心脏方向。'
-                : '当体位变化或压力反向时，口袋状的半月形瓣膜立即合拢紧闭，彻底阻止淋巴液倒流回组织间隙！'}
+                ? t(
+                    '淋巴管内壁具有单向瓣膜结构，当液体顺向推进时瓣膜向内敞开，确保淋巴液顺畅汇向心脏方向。',
+                    'Lymphatic vessels contain one-way valves along their inner walls. When lymph is pushed forward, the valves open smoothly to allow unidirectional flow towards the heart.'
+                  )
+                : t(
+                    '当体位变化或压力反向时，口袋状的半月形瓣膜立即合拢紧闭，彻底阻止淋巴液倒流回组织间隙！',
+                    'When posture shifts or pressure reverses, the pocket-shaped semilunar valves snap shut immediately, preventing backflow of lymph into the tissue spaces!'
+                  )}
             </div>
           </div>
         </div>
@@ -285,13 +435,13 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
       <StepReveal step={3} accentColor="#0D9488">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-            3. 血液与细胞间的物质交换（“物流系统”）
+            {t('3. 血液与细胞间的物质交换（“物流系统”）', '3. Material Exchange Between Blood & Cells ("Logistics System")')}
           </h2>
           <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 text-sm font-bold">
             {[
-              { id: 'nutrition' as const, label: '① 营养派送' },
-              { id: 'waste' as const, label: '② 废物回流' },
-              { id: 'lipid' as const, label: '③ 脂类与余液回收' },
+              { id: 'nutrition' as const, label: t('① 营养派送', '① Nutrient Delivery') },
+              { id: 'waste' as const, label: t('② 废物回流', '② Waste Return') },
+              { id: 'lipid' as const, label: t('③ 脂类与余液回收', '③ Lipid & Fluid Drainage') },
             ].map((m) => (
               <button
                 key={m.id}
@@ -311,7 +461,7 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
           <div className="relative aspect-square w-full max-w-[540px] mx-auto overflow-hidden rounded-xl bg-white">
             <img
               src="./images/tissue-exchange.png"
-              alt="毛细血管、组织液与毛细淋巴管物质交换图"
+              alt={t('毛细血管、组织液与毛细淋巴管物质交换图', 'Material exchange among blood capillary, tissue fluid, and lymphatic capillary')}
               className="absolute inset-0 h-full w-full object-contain mix-blend-multiply select-none pointer-events-none"
             />
             <svg viewBox="0 0 1000 1000" className="absolute inset-0 h-full w-full select-none">
@@ -341,30 +491,100 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
               </defs>
 
               {/* Top Label: Blood Capillary */}
-              <rect x="85" y="78" width="380" height="46" rx="12" fill="#FFF1F2" stroke="#E11D48" strokeWidth="2.5" />
-              <text x="275" y="108" textAnchor="middle" fill="#9F1239" fontSize="24" fontWeight="bold">
-                毛细血管（血浆：运输车辆）
+              <rect
+                x={lang === 'en' ? 60 : 85}
+                y="78"
+                width={lang === 'en' ? 450 : 380}
+                height="46"
+                rx="12"
+                fill="#FFF1F2"
+                stroke="#E11D48"
+                strokeWidth="2.5"
+              />
+              <text
+                x={lang === 'en' ? 285 : 275}
+                y="108"
+                textAnchor="middle"
+                fill="#9F1239"
+                fontSize={lang === 'en' ? 21 : 24}
+                fontWeight="bold"
+              >
+                {t('毛细血管（血浆：运输车辆）', 'Blood Capillary (Plasma: Transport)')}
               </text>
 
               {/* Middle Label: Tissue Fluid */}
-              <rect x="92" y="395" width="390" height="78" rx="14" fill="#FFFFFF" fillOpacity="0.92" stroke="#0D9488" strokeWidth="2.5" />
-              <text x="287" y="427" textAnchor="middle" fill="#0F766E" fontSize="24" fontWeight="bold">
-                组织液（配送中心）
+              <rect
+                x={lang === 'en' ? 68 : 92}
+                y="395"
+                width={lang === 'en' ? 420 : 390}
+                height="78"
+                rx="14"
+                fill="#FFFFFF"
+                fillOpacity="0.92"
+                stroke="#0D9488"
+                strokeWidth="2.5"
+              />
+              <text
+                x={lang === 'en' ? 278 : 287}
+                y="427"
+                textAnchor="middle"
+                fill="#0F766E"
+                fontSize={lang === 'en' ? 21 : 24}
+                fontWeight="bold"
+              >
+                {t('组织液（配送中心）', 'Tissue Fluid (Distribution Hub)')}
               </text>
-              <text x="287" y="458" textAnchor="middle" fill="#0F766E" fontSize="19" fontWeight="600">
-                似血浆，蛋白质较低，不含红细胞
+              <text
+                x={lang === 'en' ? 278 : 287}
+                y="458"
+                textAnchor="middle"
+                fill="#0F766E"
+                fontSize={lang === 'en' ? 18 : 19}
+                fontWeight="600"
+              >
+                {t('似血浆，蛋白质较低，不含红细胞', 'Like plasma, less protein, no RBCs')}
               </text>
 
               {/* Right Label: Lymphatic Capillary */}
-              <rect x="612" y="366" width="246" height="46" rx="12" fill="#0D9488" />
-              <text x="735" y="396" textAnchor="middle" fill="#FFFFFF" fontSize="23" fontWeight="bold">
-                毛细淋巴管（盲端）
+              <rect
+                x={lang === 'en' ? 560 : 612}
+                y="366"
+                width={lang === 'en' ? 400 : 246}
+                height="46"
+                rx="12"
+                fill="#0D9488"
+              />
+              <text
+                x={lang === 'en' ? 760 : 735}
+                y="396"
+                textAnchor="middle"
+                fill="#FFFFFF"
+                fontSize={lang === 'en' ? 20 : 23}
+                fontWeight="bold"
+              >
+                {t('毛细淋巴管（盲端）', 'Lymphatic Capillary (Blind-Ended)')}
               </text>
 
               {/* Bottom Label: Tissue Cells */}
-              <rect x="275" y="886" width="450" height="46" rx="12" fill="#FEF3C7" stroke="#D97706" strokeWidth="2.5" />
-              <text x="500" y="916" textAnchor="middle" fill="#92400E" fontSize="24" fontWeight="bold">
-                组织细胞（最终收货地）
+              <rect
+                x="275"
+                y="886"
+                width="450"
+                height="46"
+                rx="12"
+                fill="#FEF3C7"
+                stroke="#D97706"
+                strokeWidth="2.5"
+              />
+              <text
+                x="500"
+                y="916"
+                textAnchor="middle"
+                fill="#92400E"
+                fontSize={lang === 'en' ? 22 : 24}
+                fontWeight="bold"
+              >
+                {t('组织细胞（最终收货地）', 'Tissue Cells (Final Destination)')}
               </text>
 
               {/* Mode 1: Nutrition Delivery */}
@@ -404,9 +624,23 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
                       </circle>
                     </g>
                   ))}
-                  <rect x="135" y="568" width="440" height="44" rx="12" fill="#16A34A" />
-                  <text x="355" y="597" textAnchor="middle" fill="#FFFFFF" fontSize="22" fontWeight="bold">
-                    葡萄糖、氨基酸、O₂ → 扩散入细胞
+                  <rect
+                    x={lang === 'en' ? 90 : 135}
+                    y="568"
+                    width={lang === 'en' ? 550 : 440}
+                    height="44"
+                    rx="12"
+                    fill="#16A34A"
+                  />
+                  <text
+                    x={lang === 'en' ? 365 : 355}
+                    y="597"
+                    textAnchor="middle"
+                    fill="#FFFFFF"
+                    fontSize={lang === 'en' ? 20 : 22}
+                    fontWeight="bold"
+                  >
+                    {t('葡萄糖、氨基酸、O₂ → 扩散入细胞', 'Glucose, Amino Acids, O₂ → Diffuse into Cells')}
                   </text>
                 </g>
               )}
@@ -448,9 +682,23 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
                       </circle>
                     </g>
                   ))}
-                  <rect x="135" y="568" width="440" height="44" rx="12" fill="#2563EB" />
-                  <text x="355" y="597" textAnchor="middle" fill="#FFFFFF" fontSize="22" fontWeight="bold">
-                    CO₂、尿素 → 经组织液回渗毛细血管
+                  <rect
+                    x={lang === 'en' ? 80 : 135}
+                    y="568"
+                    width={lang === 'en' ? 570 : 440}
+                    height="44"
+                    rx="12"
+                    fill="#2563EB"
+                  />
+                  <text
+                    x={lang === 'en' ? 365 : 355}
+                    y="597"
+                    textAnchor="middle"
+                    fill="#FFFFFF"
+                    fontSize={lang === 'en' ? 20 : 22}
+                    fontWeight="bold"
+                  >
+                    {t('CO₂、尿素 → 经组织液回渗毛细血管', 'CO₂, Urea → Return to Capillary via Tissue Fluid')}
                   </text>
                 </g>
               )}
@@ -526,9 +774,26 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
                     </g>
                   ))}
 
-                  <rect x="65" y="568" width="540" height="44" rx="12" fill="#0F766E" />
-                  <text x="335" y="597" textAnchor="middle" fill="#FFFFFF" fontSize="20" fontWeight="bold">
-                    大部分组织液回流毛细血管 · 余液与脂类入毛细淋巴管
+                  <rect
+                    x={lang === 'en' ? 30 : 65}
+                    y="568"
+                    width={lang === 'en' ? 670 : 540}
+                    height="44"
+                    rx="12"
+                    fill="#0F766E"
+                  />
+                  <text
+                    x={lang === 'en' ? 365 : 335}
+                    y="597"
+                    textAnchor="middle"
+                    fill="#FFFFFF"
+                    fontSize={lang === 'en' ? 19 : 20}
+                    fontWeight="bold"
+                  >
+                    {t(
+                      '大部分组织液回流毛细血管 · 余液与脂类入毛细淋巴管',
+                      'Most Fluid → Blood Capillary · Excess & Lipids → Lymphatic'
+                    )}
                   </text>
                 </g>
               )}
@@ -540,38 +805,52 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
           <div className="rounded-xl border border-rose-200 bg-rose-50/70 p-3.5 flex items-start gap-2.5">
             <Truck className="h-5 w-5 text-[#E11D48] shrink-0 mt-0.5" />
             <div>
-              <strong>血液 = 运输车辆</strong>
-              <p className="text-sm text-slate-600">快速长距离运送物质到达组织毛细血管。</p>
+              <strong>{t('血液 = 运输车辆', 'Blood = Transport Vehicle')}</strong>
+              <p className="text-sm text-slate-600">
+                {t('快速长距离运送物质到达组织毛细血管。', 'Rapidly carries substances over long distances to tissue capillaries.')}
+              </p>
             </div>
           </div>
           <div className="rounded-xl border border-teal-200 bg-teal-50/70 p-3.5 flex items-start gap-2.5">
             <ArrowRightLeft className="h-5 w-5 text-[#0D9488] shrink-0 mt-0.5" />
             <div>
-              <strong>组织液 = 配送中心</strong>
-              <p className="text-sm text-slate-600">血液与细胞交换的中间媒介（不含红细胞）。</p>
+              <strong>{t('组织液 = 配送中心', 'Tissue Fluid = Distribution Hub')}</strong>
+              <p className="text-sm text-slate-600">
+                {t('血液与细胞交换的中间媒介（不含红细胞）。', 'Intermediate exchange medium between blood and cells (no RBCs).')}
+              </p>
             </div>
           </div>
           <div className="rounded-xl bg-amber-50/70 border border-amber-200 p-3.5 text-sm sm:text-base text-slate-700">
-            <strong className="text-[#D97706]">组织细胞 = 收货地：</strong>
-            吸收养分与 O₂，释放 CO₂ 与尿素等废物。
+            <strong className="text-[#D97706]">{t('组织细胞 = 收货地：', 'Tissue Cells = Destination: ')}</strong>
+            {t('吸收养分与 O₂，释放 CO₂ 与尿素等废物。', 'Absorb nutrients and O₂; release CO₂, urea, and metabolic wastes.')}
           </div>
         </div>
 
         <div className="mt-5">
           <QuizCard
-            title="3.1 / 3.3.1 学习检测（2 题）"
+            title={t('3.1 / 3.3.1 学习检测（2 题）', '3.1 / 3.3.1 Checkpoint Quiz (2 Questions)')}
             questions={[
               {
                 id: 'lq1',
-                question: '试说明营养物质在血液循环系统中主要的运输方式。',
-                answer:
+                question: t(
+                  '试说明营养物质在血液循环系统中主要的运输方式。',
+                  'Describe the main ways nutrients and respiratory gases are transported in the blood circulatory system.'
+                ),
+                answer: t(
                   '主要有两种方式：① 溶解运输：葡萄糖、氨基酸、矿物盐等水溶性营养物质溶解在血浆中运输；② 结合运输：氧气与红细胞中的血红蛋白结合进行运输（另有脂类先进入毛细淋巴管再经胸导管汇入血液）。',
+                  'There are two main modes: ① Dissolved in plasma: water-soluble nutrients such as glucose, amino acids, and mineral salts dissolve directly in blood plasma; ② Bound transport: oxygen binds to haemoglobin inside red blood cells (while lipids enter lacteals/lymphatic capillaries first before returning to blood via the thoracic duct).'
+                ),
               },
               {
                 id: 'lq2',
-                question: '营养物质是如何从血液输送到细胞中的？这个过程中涉及哪些步骤和中间环节？',
-                answer:
+                question: t(
+                  '营养物质是如何从血液输送到细胞中的？这个过程中涉及哪些步骤和中间环节？',
+                  'How are nutrients delivered from the blood to body cells? What intermediate medium and steps are involved?'
+                ),
+                answer: t(
                   '营养物质先随血液流经毛细血管，从血浆渗透出来进入细胞周围的“组织液”（配送中心），再通过细胞膜以扩散等方式进入组织细胞（收货地）内部。',
+                  'Nutrients travel in blood to tissue capillaries, filter out of blood plasma across the capillary wall into the surrounding tissue fluid (interstitial fluid, the "distribution hub"), and then diffuse across cell membranes into the tissue cells.'
+                ),
               },
             ]}
           />
@@ -582,14 +861,14 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
       <StepReveal step={4} accentColor="#0D9488">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-            4. 淋巴循环与血液循环的关联（3.3.2）
+            {t('4. 淋巴循环与血液循环的关联（3.3.2）', '4. Link Between Lymphatic & Blood Circulation (3.3.2)')}
           </h2>
           <div className="inline-flex flex-wrap rounded-xl border border-slate-200 bg-slate-50 p-1 text-sm font-bold gap-1">
             {[
-              { id: 'all' as const, label: '全程联动' },
-              { id: 'filter' as const, label: '① 血浆渗出' },
-              { id: 'lymph' as const, label: '② 淋巴单向回收' },
-              { id: 'merge' as const, label: '③ 汇入锁骨下静脉' },
+              { id: 'all' as const, label: t('全程联动', 'Full Flow') },
+              { id: 'filter' as const, label: t('① 血浆渗出', '① Plasma Filtration') },
+              { id: 'lymph' as const, label: t('② 淋巴单向回收', '② One-Way Lymph Drainage') },
+              { id: 'merge' as const, label: t('③ 汇入锁骨下静脉', '③ Into Subclavian Vein') },
             ].map((st) => (
               <button
                 key={st.id}
@@ -610,7 +889,7 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
             <div className="relative aspect-square w-full max-w-[460px] mx-auto overflow-hidden rounded-2xl border border-slate-200 bg-white">
               <img
                 src="./images/lymph-blood-link.png"
-                alt="血液循环与淋巴循环关联途径图"
+                alt={t('血液循环与淋巴循环关联途径图', 'Diagram showing the connection between blood and lymphatic circulation')}
                 className="absolute inset-0 h-full w-full object-contain mix-blend-multiply select-none pointer-events-none"
               />
               <svg viewBox="0 0 1000 1000" className="absolute inset-0 h-full w-full select-none">
@@ -625,9 +904,26 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
                 </defs>
 
                 {/* Top Banner */}
-                <rect x="130" y="14" width="740" height="46" rx="12" fill="#0F766E" />
-                <text x="500" y="45" textAnchor="middle" fill="#FFFFFF" fontSize="24" fontWeight="bold">
-                  血浆 → 组织液 → 淋巴液 → 胸导管 → 锁骨下静脉回归血液
+                <rect
+                  x={lang === 'en' ? 40 : 130}
+                  y="14"
+                  width={lang === 'en' ? 920 : 740}
+                  height="46"
+                  rx="12"
+                  fill="#0F766E"
+                />
+                <text
+                  x="500"
+                  y="45"
+                  textAnchor="middle"
+                  fill="#FFFFFF"
+                  fontSize={lang === 'en' ? 21 : 24}
+                  fontWeight="bold"
+                >
+                  {t(
+                    '血浆 → 组织液 → 淋巴液 → 胸导管 → 锁骨下静脉回归血液',
+                    'Plasma → Tissue Fluid → Lymph → Thoracic Duct → Subclavian Vein'
+                  )}
                 </text>
 
                 {/* Animated Paths matching lymph-blood-link.png */}
@@ -744,42 +1040,138 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
                 {/* Clean Non-Overlapping Labels */}
                 <line x1="258" y1="128" x2="348" y2="210" stroke="#0F766E" strokeWidth="2.5" strokeDasharray="5 4" />
                 <circle cx="348" cy="210" r="5" fill="#0F766E" stroke="#FFFFFF" strokeWidth="2" />
-                <rect x="38" y="88" width="236" height="44" rx="10" fill="#0D9488" />
-                <text x="156" y="117" textAnchor="middle" fill="#FFFFFF" fontSize="20" fontWeight="bold">
-                  汇入锁骨下静脉
+                <rect
+                  x={lang === 'en' ? 24 : 38}
+                  y="88"
+                  width={lang === 'en' ? 260 : 236}
+                  height="44"
+                  rx="10"
+                  fill="#0D9488"
+                />
+                <text
+                  x={lang === 'en' ? 154 : 156}
+                  y="117"
+                  textAnchor="middle"
+                  fill="#FFFFFF"
+                  fontSize={lang === 'en' ? 19 : 20}
+                  fontWeight="bold"
+                >
+                  {t('汇入锁骨下静脉', 'Into Subclavian Vein')}
                 </text>
 
                 <line x1="695" y1="165" x2="585" y2="188" stroke="#0F766E" strokeWidth="2.5" strokeDasharray="5 4" />
                 <circle cx="585" cy="188" r="5" fill="#0F766E" stroke="#FFFFFF" strokeWidth="2" />
-                <rect x="692" y="142" width="186" height="42" rx="10" fill="#FFFFFF" stroke="#0D9488" strokeWidth="2.5" />
-                <text x="785" y="170" textAnchor="middle" fill="#0F766E" fontSize="20" fontWeight="bold">
-                  胸导管（最大）
+                <rect
+                  x={lang === 'en' ? 688 : 692}
+                  y="142"
+                  width={lang === 'en' ? 270 : 186}
+                  height="42"
+                  rx="10"
+                  fill="#FFFFFF"
+                  stroke="#0D9488"
+                  strokeWidth="2.5"
+                />
+                <text
+                  x={lang === 'en' ? 823 : 785}
+                  y="170"
+                  textAnchor="middle"
+                  fill="#0F766E"
+                  fontSize={lang === 'en' ? 18 : 20}
+                  fontWeight="bold"
+                >
+                  {t('胸导管（最大）', 'Thoracic Duct (Largest)')}
                 </text>
 
                 <line x1="176" y1="535" x2="232" y2="535" stroke="#1D4ED8" strokeWidth="2.5" strokeDasharray="5 4" />
                 <circle cx="232" cy="535" r="5" fill="#1D4ED8" stroke="#FFFFFF" strokeWidth="2" />
-                <rect x="26" y="514" width="150" height="42" rx="10" fill="#FFFFFF" stroke="#2563EB" strokeWidth="2.5" />
-                <text x="101" y="542" textAnchor="middle" fill="#1E40AF" fontSize="20" fontWeight="bold">
-                  静脉回心
+                <rect
+                  x={lang === 'en' ? 18 : 26}
+                  y="514"
+                  width={lang === 'en' ? 164 : 150}
+                  height="42"
+                  rx="10"
+                  fill="#FFFFFF"
+                  stroke="#2563EB"
+                  strokeWidth="2.5"
+                />
+                <text
+                  x={lang === 'en' ? 100 : 101}
+                  y="542"
+                  textAnchor="middle"
+                  fill="#1E40AF"
+                  fontSize={lang === 'en' ? 19 : 20}
+                  fontWeight="bold"
+                >
+                  {t('静脉回心', 'Vein to Heart')}
                 </text>
 
                 <line x1="816" y1="535" x2="768" y2="535" stroke="#BE123C" strokeWidth="2.5" strokeDasharray="5 4" />
                 <circle cx="768" cy="535" r="5" fill="#BE123C" stroke="#FFFFFF" strokeWidth="2" />
-                <rect x="816" y="514" width="156" height="42" rx="10" fill="#FFFFFF" stroke="#E11D48" strokeWidth="2.5" />
-                <text x="894" y="542" textAnchor="middle" fill="#9F1239" fontSize="20" fontWeight="bold">
-                  动脉离心
+                <rect
+                  x="816"
+                  y="514"
+                  width="156"
+                  height="42"
+                  rx="10"
+                  fill="#FFFFFF"
+                  stroke="#E11D48"
+                  strokeWidth="2.5"
+                />
+                <text
+                  x="894"
+                  y="542"
+                  textAnchor="middle"
+                  fill="#9F1239"
+                  fontSize={lang === 'en' ? 19 : 20}
+                  fontWeight="bold"
+                >
+                  {t('动脉离心', 'Artery Away')}
                 </text>
 
                 <line x1="472" y1="610" x2="600" y2="610" stroke="#0F766E" strokeWidth="2.5" strokeDasharray="5 4" />
                 <circle cx="600" cy="610" r="5" fill="#0F766E" stroke="#FFFFFF" strokeWidth="2" />
-                <rect x="342" y="589" width="132" height="40" rx="10" fill="#FFFFFF" stroke="#0D9488" strokeWidth="2.5" />
-                <text x="408" y="616" textAnchor="middle" fill="#0F766E" fontSize="19" fontWeight="bold">
-                  淋巴结
+                <rect
+                  x={lang === 'en' ? 320 : 342}
+                  y="589"
+                  width={lang === 'en' ? 154 : 132}
+                  height="40"
+                  rx="10"
+                  fill="#FFFFFF"
+                  stroke="#0D9488"
+                  strokeWidth="2.5"
+                />
+                <text
+                  x={lang === 'en' ? 397 : 408}
+                  y="616"
+                  textAnchor="middle"
+                  fill="#0F766E"
+                  fontSize={lang === 'en' ? 18 : 19}
+                  fontWeight="bold"
+                >
+                  {t('淋巴结', 'Lymph Nodes')}
                 </text>
 
-                <rect x="255" y="928" width="490" height="44" rx="12" fill="#0F172A" fillOpacity="0.9" />
-                <text x="500" y="957" textAnchor="middle" fill="#FFFFFF" fontSize="21" fontWeight="bold">
-                  毛细淋巴管盲端回收多余组织液 · 维持体液平衡
+                <rect
+                  x={lang === 'en' ? 50 : 255}
+                  y="928"
+                  width={lang === 'en' ? 900 : 490}
+                  height="44"
+                  rx="12"
+                  fill="#0F172A"
+                  fillOpacity="0.9"
+                />
+                <text
+                  x="500"
+                  y="957"
+                  textAnchor="middle"
+                  fill="#FFFFFF"
+                  fontSize={lang === 'en' ? 20 : 21}
+                  fontWeight="bold"
+                >
+                  {t(
+                    '毛细淋巴管盲端回收多余组织液 · 维持体液平衡',
+                    'Blind-Ended Capillaries Drain Excess Tissue Fluid · Fluid Balance'
+                  )}
                 </text>
               </svg>
             </div>
@@ -788,14 +1180,22 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
           <div className="lg:col-span-6 space-y-3 text-base sm:text-[17px]">
             <div className="rounded-2xl border border-teal-200 bg-teal-50/70 p-4 text-slate-800 space-y-2">
               <p>
-                毛细淋巴管内的淋巴液会汇集进入较大的淋巴管，最终汇入人体内直径最大的淋巴管——<strong>胸导管（thoracic duct）</strong>，并在颈部附近<strong>汇入锁骨下静脉</strong>，重新回到血液循环系统中。
+                {lang === 'zh' ? (
+                  <>
+                    毛细淋巴管内的淋巴液会汇集进入较大的淋巴管，最终汇入人体内直径最大的淋巴管——<strong>胸导管（thoracic duct）</strong>，并在颈部附近<strong>汇入锁骨下静脉</strong>，重新回到血液循环系统中。
+                  </>
+                ) : (
+                  <>
+                    Lymph from lymphatic capillaries merges into larger lymphatic vessels and finally empties into the largest lymphatic vessel — the <strong>thoracic duct</strong> (and the <strong>right lymphatic duct</strong> on the upper right side) — draining into the <strong>subclavian vein</strong> near the neck to rejoin the bloodstream.
+                  </>
+                )}
               </p>
               <div className="rounded-xl bg-white border border-teal-200 px-3.5 py-2.5 text-center font-bold text-slate-800">
-                <span className="text-[#E11D48]">血浆</span> ⇄{' '}
-                <span className="text-[#D97706]">组织液</span> →{' '}
-                <span className="text-[#0D9488]">淋巴液（胸导管）</span> →{' '}
-                <span className="text-[#2563EB]">锁骨下静脉</span> →{' '}
-                <span className="text-[#E11D48]">血浆</span>
+                <span className="text-[#E11D48]">{t('血浆', 'Plasma')}</span> ⇄{' '}
+                <span className="text-[#D97706]">{t('组织液', 'Tissue Fluid')}</span> →{' '}
+                <span className="text-[#0D9488]">{t('淋巴液（胸导管）', 'Lymph (Thoracic Duct)')}</span> →{' '}
+                <span className="text-[#2563EB]">{t('锁骨下静脉', 'Subclavian Vein')}</span> →{' '}
+                <span className="text-[#E11D48]">{t('血浆', 'Plasma')}</span>
               </div>
             </div>
 
@@ -807,9 +1207,17 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
                   linkStage === 'lymph' ? 'border-[#0D9488] bg-teal-50 shadow-xs' : 'bg-white border-teal-200 hover:bg-teal-50/40'
                 }`}
               >
-                <strong className="text-[#0D9488]">单向流动特性：</strong>
+                <strong className="text-[#0D9488]">{t('单向流动特性：', 'One-Way Flow: ')}</strong>
                 <div className="mt-1 text-slate-700 text-sm sm:text-base">
-                  淋巴循环不像血液循环那样在封闭环路中持续打圈，而是从盲端<strong>单向</strong>收集组织液并送回静脉。
+                  {lang === 'zh' ? (
+                    <>
+                      淋巴循环不像血液循环那样在封闭环路中持续打圈，而是从盲端<strong>单向</strong>收集组织液并送回静脉。
+                    </>
+                  ) : (
+                    <>
+                      Unlike the closed loop of blood circulation, lymph flows <strong>unidirectionally</strong> from blind-ended capillaries back into the veins.
+                    </>
+                  )}
                 </div>
               </button>
               <button
@@ -819,9 +1227,12 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
                   linkStage === 'filter' ? 'border-[#0D9488] bg-teal-50 shadow-xs' : 'bg-white border-teal-200 hover:bg-teal-50/40'
                 }`}
               >
-                <strong className="text-[#0D9488]">体液平衡作用：</strong>
+                <strong className="text-[#0D9488]">{t('体液平衡作用：', 'Fluid Balance & Preventing Oedema: ')}</strong>
                 <div className="mt-1 text-slate-700 text-sm sm:text-base">
-                  回收血浆渗出形成的多余组织液及脂类大分子，防止组织水肿，维持血容量与体液成分稳定。
+                  {t(
+                    '回收血浆渗出形成的多余组织液及脂类大分子，防止组织水肿，维持血容量与体液成分稳定。',
+                    'Returns excess tissue fluid and large lipid molecules to the blood, preventing tissue swelling (oedema) and maintaining stable blood volume.'
+                  )}
                 </div>
               </button>
             </div>
@@ -830,13 +1241,18 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
 
         <div className="mt-5">
           <ThinkCard
-            title="3.3.2 动动脑（淋巴循环的动力）"
+            title={t('3.3.2 动动脑（淋巴循环的动力）', '3.3.2 Think & Reflect (Driving Force of Lymph Flow)')}
             items={[
               {
                 id: 'lymph-think-1',
-                question: '淋巴循环的动力来源是心脏吗？为什么？',
-                answer:
+                question: t(
+                  '淋巴循环的动力来源是心脏吗？为什么？',
+                  'Is the heart the direct driving force behind lymphatic circulation? Why or why not?'
+                ),
+                answer: t(
                   '不是。淋巴管不像动脉直接连接心脏，心脏收缩的泵血压力无法直接推动毛细淋巴管内的液体。淋巴液主要依靠周围骨骼肌收缩的挤压、呼吸运动造成的胸腔负压以及管内单向瓣膜的防倒流作用而单向流动回静脉。',
+                  'No. Lymphatic vessels are not directly connected to the heart like arteries, so cardiac pumping pressure cannot directly propel lymph. Instead, lymph is pushed forward mainly by the contraction of surrounding skeletal muscles, negative pressure in the thorax during breathing, and one-way valves inside lymphatic vessels that prevent backflow.'
+                ),
               },
             ]}
           />
@@ -847,7 +1263,7 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
       <StepReveal step={5} accentColor="#0D9488">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-            5. 淋巴循环的免疫防御功能（3.3.3）
+            {t('5. 淋巴循环的免疫防御功能（3.3.3）', '5. Immune Defence Function of the Lymphatic System (3.3.3)')}
           </h2>
           <button
             type="button"
@@ -859,7 +1275,11 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
             }`}
           >
             <ShieldCheck className="h-4 w-4" />
-            <span>{simulateDefense ? '暂停病菌拦截演示' : '模拟病菌入侵拦截'}</span>
+            <span>
+              {simulateDefense
+                ? t('暂停病菌拦截演示', 'Pause Pathogen Interception')
+                : t('模拟病菌入侵拦截', 'Simulate Pathogen Interception')}
+            </span>
           </button>
         </div>
 
@@ -868,7 +1288,10 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
             <div className="relative aspect-square w-full max-w-[440px] mx-auto overflow-hidden rounded-2xl border border-slate-200 bg-white">
               <img
                 src="./images/lymph-immune-map.png"
-                alt="人体淋巴结与免疫器官分布图（颈部、腋窝、腹股沟、扁桃体、脾脏）"
+                alt={t(
+                  '人体淋巴结与免疫器官分布图（颈部、腋窝、腹股沟、扁桃体、脾脏）',
+                  'Distribution of human lymph nodes and lymphoid organs (cervical, axillary, inguinal, tonsils, spleen)'
+                )}
                 className="absolute inset-0 h-full w-full object-contain mix-blend-multiply select-none pointer-events-none"
               />
               <svg viewBox="0 0 1000 1000" className="absolute inset-0 h-full w-full select-none">
@@ -882,15 +1305,32 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
                   </filter>
                 </defs>
 
-                <rect x="135" y="14" width="730" height="46" rx="12" fill="#0F766E" />
-                <text x="500" y="45" textAnchor="middle" fill="#FFFFFF" fontSize="24" fontWeight="bold">
-                  人体免疫哨兵：颈部 · 腋窝 · 腹股沟淋巴结及淋巴器官
+                <rect
+                  x={lang === 'en' ? 40 : 135}
+                  y="14"
+                  width={lang === 'en' ? 920 : 730}
+                  height="46"
+                  rx="12"
+                  fill="#0F766E"
+                />
+                <text
+                  x="500"
+                  y="45"
+                  textAnchor="middle"
+                  fill="#FFFFFF"
+                  fontSize={lang === 'en' ? 21 : 24}
+                  fontWeight="bold"
+                >
+                  {t(
+                    '人体免疫哨兵：颈部 · 腋窝 · 腹股沟淋巴结及淋巴器官',
+                    'Immune Sentinels: Cervical · Axillary · Inguinal Nodes & Organs'
+                  )}
                 </text>
 
                 {/* Active Pathogen Interception Simulation along lymphatic vessels into selected nodes */}
                 {simulateDefense && (
                   <g>
-                    {IMMUNE_SITE_INFO[selectedImmuneSite].attackPaths.map((d, pIdx) => (
+                    {activeSite.attackPaths.map((d, pIdx) => (
                       <g key={`att-${selectedImmuneSite}-${pIdx}`}>
                         <path
                           id={`imm-att-${pIdx}`}
@@ -979,20 +1419,41 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
                         y={info.badgeY + 29}
                         textAnchor="middle"
                         fill={isActive ? '#FFFFFF' : '#0F172A'}
-                        fontSize="19"
+                        fontSize={lang === 'en' ? 17 : 19}
                         fontWeight="bold"
                       >
-                        {info.name}
+                        {pick(info.name)}
                       </text>
                     </g>
                   );
                 })}
 
-                <rect x="130" y="928" width="740" height="50" rx="12" fill="#0F172A" fillOpacity="0.9" />
-                <text x="500" y="961" textAnchor="middle" fill="#FFFFFF" fontSize="20" fontWeight="bold">
+                <rect
+                  x={lang === 'en' ? 30 : 130}
+                  y="928"
+                  width={lang === 'en' ? 940 : 740}
+                  height="50"
+                  rx="12"
+                  fill="#0F172A"
+                  fillOpacity="0.9"
+                />
+                <text
+                  x="500"
+                  y="961"
+                  textAnchor="middle"
+                  fill="#FFFFFF"
+                  fontSize={lang === 'en' ? 18 : 20}
+                  fontWeight="bold"
+                >
                   {simulateDefense
-                    ? `红色病菌顺淋巴回流进入「${IMMUNE_SITE_INFO[selectedImmuneSite].name}」，被免疫细胞拦截消灭`
-                    : '点击左图或右侧按钮查看各淋巴防线位置与功能'}
+                    ? t(
+                        `红色病菌顺淋巴回流进入「${activeSite.name.zh}」，被免疫细胞拦截消灭`,
+                        `Pathogens enter "${activeSite.name.en}" via lymph & are destroyed by immune cells`
+                      )
+                    : t(
+                        '点击左图或右侧按钮查看各淋巴防线位置与功能',
+                        'Click the diagram or buttons to explore each lymphatic defence site'
+                      )}
                 </text>
               </svg>
             </div>
@@ -1011,7 +1472,7 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
                       : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                   }`}
                 >
-                  {IMMUNE_SITE_INFO[id].name}
+                  {pick(IMMUNE_SITE_INFO[id].name)}
                 </button>
               ))}
             </div>
@@ -1019,17 +1480,17 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
             <div className="rounded-2xl border-2 border-[#0D9488] bg-white p-5 shadow-xs space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xl sm:text-2xl font-extrabold text-[#0D9488]">
-                  {IMMUNE_SITE_INFO[selectedImmuneSite].name}
+                  {pick(activeSite.name)}
                 </span>
                 <span className="rounded-lg bg-teal-50 px-2.5 py-1 text-xs font-bold text-[#0F766E]">
-                  {IMMUNE_SITE_INFO[selectedImmuneSite].subtitle}
+                  {pick(activeSite.subtitle)}
                 </span>
               </div>
               <p className="text-base sm:text-[17px] text-slate-700 leading-relaxed">
-                {IMMUNE_SITE_INFO[selectedImmuneSite].desc}
+                {pick(activeSite.desc)}
               </p>
               <div className="rounded-xl bg-teal-50/80 border border-teal-200 p-3 text-sm sm:text-base text-slate-700">
-                💡 {IMMUNE_SITE_INFO[selectedImmuneSite].example}
+                💡 {pick(activeSite.example)}
               </div>
             </div>
 
@@ -1039,10 +1500,26 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
               </div>
               <ul className="list-disc pl-5 space-y-1 text-sm sm:text-base text-slate-700">
                 <li>
-                  <strong>免疫器官过滤：</strong>全身重要部位（尤其是<strong>颈部、腋窝与腹股沟</strong>）聚集大量<strong>淋巴结</strong>，并与<strong>脾脏</strong>、<strong>扁桃体</strong>协同过滤血液与淋巴中的病原体；
+                  {lang === 'zh' ? (
+                    <>
+                      <strong>免疫器官过滤：</strong>全身重要部位（尤其是<strong>颈部、腋窝与腹股沟</strong>）聚集大量<strong>淋巴结</strong>，并与<strong>脾脏</strong>、<strong>扁桃体</strong>协同过滤血液与淋巴中的病原体；
+                    </>
+                  ) : (
+                    <>
+                      <strong>Lymphoid Organ Filtration:</strong> Major regions (especially <strong>cervical, axillary, and inguinal</strong> areas) cluster numerous <strong>lymph nodes</strong>, working alongside the <strong>spleen</strong> and <strong>tonsils</strong> to filter pathogens from blood and lymph;
+                    </>
+                  )}
                 </li>
                 <li>
-                  <strong>免疫协作：</strong>通过淋巴液运输<strong>免疫细胞</strong>和<strong>抗体</strong>，与血液中的白细胞共同构筑防御防线。
+                  {lang === 'zh' ? (
+                    <>
+                      <strong>免疫协作：</strong>通过淋巴液运输<strong>免疫细胞</strong>和<strong>抗体</strong>，与血液中的白细胞共同构筑防御防线。
+                    </>
+                  ) : (
+                    <>
+                      <strong>Immune Cooperation:</strong> Lymph transports <strong>lymphocytes</strong>, <strong>phagocytes</strong>, and <strong>antibodies</strong>, working together with white blood cells in the bloodstream to build systemic immunity.
+                    </>
+                  )}
                 </li>
               </ul>
             </div>
@@ -1051,31 +1528,51 @@ export const LymphaticModule: React.FC<LymphaticModuleProps> = ({ onFocusChange 
 
         <div className="mt-5">
           <QuizCard
-            title="3.3 学习检测（4 题）"
+            title={t('3.3 学习检测（4 题）', '3.3 Checkpoint Quiz (4 Questions)')}
             questions={[
               {
                 id: 'lq3',
-                question: '试以简单的示意图辅助，用文字说明血浆、组织液、淋巴液的关联。',
-                answer:
+                question: t(
+                  '试以简单的示意图辅助，用文字说明血浆、组织液、淋巴液的关联。',
+                  'Explain in words (supported by a simple flow diagram) the relationship among blood plasma, tissue fluid, and lymph.'
+                ),
+                answer: t(
                   '血浆的一部分成分透过毛细血管壁渗出到细胞间隙，形成组织液（不含红细胞）；组织液大部分返回毛细血管，其余多余的组织液进入毛细淋巴管形成淋巴液；淋巴液经淋巴管汇入胸导管，最终注入锁骨下静脉重新回到血浆中。',
+                  'Part of blood plasma filters out through capillary walls into intercellular spaces to form tissue fluid (containing no red blood cells). Most tissue fluid returns to blood capillaries, while excess tissue fluid enters blind-ended lymphatic capillaries to become lymph. Lymph flows through lymphatic vessels into the thoracic duct and empties into the subclavian vein, rejoining blood plasma.'
+                ),
               },
               {
                 id: 'lq4',
-                question: '简述毛细淋巴管和毛细血管在结构和功能上的主要区别。',
-                answer:
+                question: t(
+                  '简述毛细淋巴管和毛细血管在结构和功能上的主要区别。',
+                  'Briefly compare the main structural and functional differences between lymphatic capillaries and blood capillaries.'
+                ),
+                answer: t(
                   '结构上：毛细血管两端分别连接小动脉和小静脉，通透性相对较低；毛细淋巴管一端为盲端，由单层细胞构成但通透性更高，且较大淋巴管内有瓣膜。功能上：毛细血管主要负责血浆与组织液间的气体及水溶性物质交换；毛细淋巴管主要回收多余组织液以及不溶于水的脂类等大分子物质。',
+                  'Structurally: blood capillaries connect arterioles to venules at both ends and have lower permeability, whereas lymphatic capillaries are blind-ended, made of a single cell layer with higher permeability, and lead into larger lymphatic vessels with valves. Functionally: blood capillaries exchange gases and water-soluble substances between plasma and tissue fluid, while lymphatic capillaries drain excess tissue fluid and absorb water-insoluble lipids (via lacteals) and large molecules.'
+                ),
               },
               {
                 id: 'lq5a',
-                question: '淋巴循环与血液循环的主要区别是什么？',
-                answer:
+                question: t(
+                  '淋巴循环与血液循环的主要区别是什么？',
+                  'What are the key differences between lymphatic circulation and blood circulation?'
+                ),
+                answer: t(
                   '血液循环以心脏为动力，在封闭管道（心脏与血管）中持续循环流动；淋巴循环无心脏直接驱动，由组织间隙中的盲端毛细淋巴管起始单向流动，最终经胸导管汇入锁骨下静脉回归血液。',
+                  'Blood circulation is pumped by the heart in a continuous closed loop (heart and blood vessels). Lymphatic circulation has no direct heart pump; it starts at blind-ended lymphatic capillaries in tissue spaces, flows unidirectionally (assisted by skeletal muscles, breathing, and valves), and returns to the bloodstream via the thoracic duct and subclavian vein.'
+                ),
               },
               {
                 id: 'lq5b',
-                question: '淋巴系统有哪些主要功能？',
-                answer:
+                question: t(
+                  '淋巴系统有哪些主要功能？',
+                  'What are the main functions of the lymphatic system?'
+                ),
+                answer: t(
                   '① 辅助运输脂类等不溶于水的大分子物质；② 回收多余组织液维持体液平衡、防止组织水肿；③ 配合淋巴结（如颈部、腋窝、腹股沟处）、脾脏和扁桃体过滤病原体并运输免疫细胞与抗体，参与人体免疫防御。',
+                  '① Transports water-insoluble lipids (absorbed by lacteals) and large molecules; ② Drains excess tissue fluid back into the bloodstream to maintain fluid balance and prevent oedema; ③ Filters pathogens via lymph nodes (cervical, axillary, inguinal), spleen, and tonsils while transporting lymphocytes, phagocytes, and antibodies for immune defence.'
+                ),
               },
             ]}
           />

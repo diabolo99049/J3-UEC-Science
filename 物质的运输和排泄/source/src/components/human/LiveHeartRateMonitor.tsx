@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { HeartPulse, Pause, Play, Radio } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 
 export type MonitorPreset =
   | 'rest'
@@ -49,6 +50,7 @@ export const LiveHeartRateMonitor: React.FC<LiveHeartRateMonitorProps> = ({
   bpm,
   label,
 }) => {
+  const { t } = useLanguage();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [paused, setPaused] = useState(false);
   const [beatFlash, setBeatFlash] = useState(false);
@@ -249,7 +251,7 @@ export const LiveHeartRateMonitor: React.FC<LiveHeartRateMonitorProps> = ({
                 beatFlash ? 'scale-125 text-rose-400' : 'scale-100 text-rose-500'
               }`}
             />
-            <span>实时心率波形监护：{label}</span>
+            <span>{t(`实时心率波形监护：${label}`, `Live ECG Heart Rate Monitor: ${label}`)}</span>
           </span>
 
           {/* Synced Beat & Pulse Indicators */}
@@ -259,7 +261,7 @@ export const LiveHeartRateMonitor: React.FC<LiveHeartRateMonitorProps> = ({
                 beatFlash ? 'bg-rose-400 scale-125 shadow-[0_0_8px_#fb7185]' : 'bg-rose-900'
               }`}
             />
-            <span className="text-slate-300">心跳搏动</span>
+            <span className="text-slate-300">{t('心跳搏动', 'Heartbeat')}</span>
           </span>
 
           <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-800 px-2.5 py-1 text-xs sm:text-sm font-semibold">
@@ -269,14 +271,16 @@ export const LiveHeartRateMonitor: React.FC<LiveHeartRateMonitorProps> = ({
               }`}
             />
             <span className="text-slate-300">
-              {preset === 'arrhythmia' ? '手腕脉搏（微弱搏动会漏跳）' : '手腕脉搏同步'}
+              {preset === 'arrhythmia'
+                ? t('手腕脉搏（微弱搏动会漏跳）', 'Wrist Pulse (weak beats missed)')
+                : t('手腕脉搏同步', 'Wrist Pulse Synced')}
             </span>
           </span>
         </div>
 
         <div className="flex items-center gap-2.5">
           <span className="text-base font-extrabold tabular-nums" style={{ color: lineColor }}>
-            {preset === 'arrhythmia' ? `~${bpm} BPM (不规则)` : `${bpm} BPM`}
+            {preset === 'arrhythmia' ? `~${bpm} BPM (${t('不规则', 'Irregular')})` : `${bpm} BPM`}
           </span>
           <button
             type="button"
@@ -286,12 +290,12 @@ export const LiveHeartRateMonitor: React.FC<LiveHeartRateMonitorProps> = ({
             {paused ? (
               <>
                 <Play className="h-3.5 w-3.5" />
-                <span>继续跳动</span>
+                <span>{t('继续跳动', 'Resume')}</span>
               </>
             ) : (
               <>
                 <Pause className="h-3.5 w-3.5" />
-                <span>暂停定格</span>
+                <span>{t('暂停定格', 'Pause')}</span>
               </>
             )}
           </button>
@@ -301,7 +305,7 @@ export const LiveHeartRateMonitor: React.FC<LiveHeartRateMonitorProps> = ({
       <canvas
         ref={canvasRef}
         className="w-full h-[140px] rounded-xl border border-slate-800 block"
-        aria-label="实时心率波形监护图"
+        aria-label={t('实时心率波形监护图', 'Live ECG Heart Rate Monitor Waveform')}
       />
     </div>
   );

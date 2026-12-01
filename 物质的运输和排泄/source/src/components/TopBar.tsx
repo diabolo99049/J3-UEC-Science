@@ -4,10 +4,12 @@ import {
   ChevronRight,
   ChevronsDown,
   Home,
+  Languages,
   MonitorPlay,
   RotateCcw,
 } from 'lucide-react';
 import { usePresentation } from '../context/PresentationContext';
+import { useLanguage } from '../context/LanguageContext';
 import { HumanSubView, PageView, PlantSubView } from '../types';
 
 interface TopBarProps {
@@ -37,6 +39,7 @@ export const TopBar: React.FC<TopBarProps> = ({
     expandAll,
     resetSteps,
   } = usePresentation();
+  const { lang, toggleLang, t } = useLanguage();
 
   const isAllExpanded = currentStep >= totalSteps;
 
@@ -55,7 +58,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             }`}
           >
             <Home className="h-5 w-5" />
-            <span>首页</span>
+            <span>{t('首页', 'Home')}</span>
           </button>
 
           {page === 'human' && (
@@ -70,7 +73,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                     : 'hover:bg-slate-100 text-slate-700'
                 }`}
               >
-                人类系统透视
+                {t('人类系统透视', 'Human Systems Overview')}
               </button>
               {humanSub !== 'overview' && (
                 <>
@@ -85,10 +88,10 @@ export const TopBar: React.FC<TopBarProps> = ({
                     }`}
                   >
                     {humanSub === 'blood'
-                      ? '血液循环系统 (3.1–3.2)'
+                      ? t('血液循环系统 (3.1–3.2)', 'Blood Circulatory System (3.1–3.2)')
                       : humanSub === 'lymph'
-                      ? '淋巴系统 (3.3)'
-                      : '排泄系统 (3.5.1)'}
+                      ? t('淋巴系统 (3.3)', 'Lymphatic System (3.3)')
+                      : t('排泄系统 (3.5.1)', 'Excretory System (3.5.1)')}
                   </span>
                 </>
               )}
@@ -103,7 +106,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                 onClick={() => onNavigatePlant('transport')}
                 className="rounded-xl px-3 py-1.5 text-slate-700 hover:bg-slate-100 transition"
               >
-                植物结构与功能
+                {t('植物结构与功能', 'Plant Structure & Function')}
               </button>
               <span className="text-slate-400">/</span>
               <span
@@ -113,14 +116,30 @@ export const TopBar: React.FC<TopBarProps> = ({
                     : 'bg-green-50 text-[#16A34A] ring-1 ring-green-200'
                 }`}
               >
-                {plantSub === 'transport' ? '植物的运输 (3.4)' : '植物的排泄方式 (3.5.2)'}
+                {plantSub === 'transport'
+                  ? t('植物的运输 (3.4)', 'Transport in Plants (3.4)')
+                  : t('植物的排泄方式 (3.5.2)', 'Excretion in Plants (3.5.2)')}
               </span>
             </>
           )}
         </nav>
 
-        {/* Right: Presentation Mode & Step Controls */}
+        {/* Right: Language Toggle, Presentation Mode & Step Controls */}
         <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={toggleLang}
+            className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-base font-bold transition border ${
+              lang === 'en'
+                ? 'border-emerald-300 bg-emerald-50 text-emerald-800 shadow-xs'
+                : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100 shadow-xs'
+            }`}
+            title={t('一键切换为马来西亚 SPM 英文生物学/科学术语', 'Switch all content to Chinese')}
+          >
+            <Languages className="h-5 w-5" />
+            <span>{lang === 'zh' ? '中 → EN (SPM)' : 'EN (SPM) → 中文'}</span>
+          </button>
+
           <button
             type="button"
             onClick={() => setPresentationMode(!presentationMode)}
@@ -129,10 +148,16 @@ export const TopBar: React.FC<TopBarProps> = ({
                 ? 'border-indigo-300 bg-indigo-50 text-indigo-700 shadow-xs'
                 : 'border-slate-200 bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
-            title="开启后支持逐点揭露知识点与键盘 → / 空格翻页"
+            title={t(
+              '开启后支持逐点揭露知识点与键盘 → / 空格翻页',
+              'Reveal concepts step by step using → or Space'
+            )}
           >
             <MonitorPlay className="h-5 w-5" />
-            <span>演示模式：{presentationMode ? '开启' : '关闭'}</span>
+            <span>
+              {t('演示模式：', 'Presentation: ')}
+              {presentationMode ? t('开启', 'ON') : t('关闭', 'OFF')}
+            </span>
           </button>
 
           {presentationMode && totalSteps > 1 && (
@@ -144,7 +169,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                 className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-base font-medium text-slate-700 hover:bg-white hover:shadow-xs disabled:opacity-40 disabled:pointer-events-none transition"
               >
                 <ChevronLeft className="h-4 w-4" />
-                <span>上一步</span>
+                <span>{t('上一步', 'Prev')}</span>
               </button>
 
               <span className="px-2.5 text-base font-bold tabular-nums text-slate-800">
@@ -157,7 +182,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                 disabled={isAllExpanded}
                 className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-base font-semibold text-white hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none transition"
               >
-                <span>下一步</span>
+                <span>{t('下一步', 'Next')}</span>
                 <ChevronRight className="h-4 w-4" />
               </button>
 
@@ -165,17 +190,21 @@ export const TopBar: React.FC<TopBarProps> = ({
                 type="button"
                 onClick={isAllExpanded ? resetSteps : expandAll}
                 className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-base font-medium text-slate-700 hover:bg-slate-100 transition"
-                title={isAllExpanded ? '收起回第1步' : '展开本节全部内容'}
+                title={
+                  isAllExpanded
+                    ? t('收起回第1步', 'Reset to Step 1')
+                    : t('展开本节全部内容', 'Expand all steps')
+                }
               >
                 {isAllExpanded ? (
                   <>
                     <RotateCcw className="h-4 w-4" />
-                    <span>收起重置</span>
+                    <span>{t('收起重置', 'Reset')}</span>
                   </>
                 ) : (
                   <>
                     <ChevronsDown className="h-4 w-4" />
-                    <span>全部展开</span>
+                    <span>{t('全部展开', 'Expand All')}</span>
                   </>
                 )}
               </button>

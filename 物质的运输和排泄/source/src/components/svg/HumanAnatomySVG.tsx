@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { HumanFocusPart } from '../../types';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface HumanAnatomySVGProps {
   showBlood: boolean;
@@ -19,6 +20,7 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
   onOrganClick,
 }) => {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const { lang, t } = useLanguage();
 
   const isHeartFocus =
     focusPart === 'heart' ||
@@ -50,7 +52,7 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
         {/* Base Layer: Semi-transparent Human Silhouette */}
         <img
           src="./images/human-base.png"
-          alt="人体解剖基础轮廓"
+          alt={t('人体解剖基础轮廓', 'Human anatomy base silhouette')}
           className="absolute inset-0 h-full w-full object-contain mix-blend-multiply select-none pointer-events-none"
         />
 
@@ -58,7 +60,7 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
         {showBlood && (
           <img
             src="./images/human-circulatory.png"
-            alt="人体血液循环系统"
+            alt={t('人体血液循环系统', 'Human blood circulatory system')}
             className="absolute inset-0 h-full w-full object-contain mix-blend-multiply select-none pointer-events-none transition-opacity duration-300"
           />
         )}
@@ -67,7 +69,7 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
         {showLymph && (
           <img
             src="./images/human-lymphatic.png"
-            alt="人体淋巴系统"
+            alt={t('人体淋巴系统', 'Human lymphatic system')}
             className="absolute inset-0 h-full w-full object-contain mix-blend-multiply select-none pointer-events-none transition-opacity duration-300"
           />
         )}
@@ -76,7 +78,7 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
         {showExcretion && (
           <img
             src="./images/human-excretory.png"
-            alt="人体排泄系统"
+            alt={t('人体排泄系统', 'Human excretory system')}
             className="absolute inset-0 h-full w-full object-contain mix-blend-multiply select-none pointer-events-none transition-opacity duration-300"
           />
         )}
@@ -86,7 +88,7 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
           viewBox="0 0 1000 1000"
           className="absolute inset-0 h-full w-full select-none"
           role="img"
-          aria-label="人体解剖透视交互覆盖层"
+          aria-label={t('人体解剖透视交互覆盖层', 'Human anatomy interactive SVG overlay')}
         >
           <defs>
             <filter id="organGlowFilter" x="-40%" y="-40%" width="180%" height="180%">
@@ -159,7 +161,7 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
 
               {/* Heart Hotspot */}
               <g
-                onClick={() => onOrganClick?.('blood', '心脏与血液循环系统')}
+                onClick={() => onOrganClick?.('blood', t('心脏与血液循环系统', 'Heart & Blood Circulatory System'))}
                 onMouseEnter={() => setHoveredId('heart')}
                 onMouseLeave={() => setHoveredId(null)}
                 className="cursor-pointer"
@@ -178,9 +180,9 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
                 />
                 {isHeartFocus && (
                   <g transform="translate(572, 260)">
-                    <rect width="128" height="36" rx="10" fill="#E11D48" />
-                    <text x="64" y="23" textAnchor="middle" fill="#FFFFFF" fontSize="18" fontWeight="bold">
-                      心脏（动力源）
+                    <rect width={lang === 'zh' ? 128 : 158} height="36" rx="10" fill="#E11D48" />
+                    <text x={lang === 'zh' ? 64 : 79} y="23" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 18 : 16} fontWeight="bold">
+                      {t('心脏（动力源）', 'Heart (Pump)')}
                     </text>
                   </g>
                 )}
@@ -189,7 +191,12 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
               {/* Pulse Touch Points */}
               {isPulseFocus && (
                 <g
-                  onClick={() => onOrganClick?.('blood', '脉搏触摸点（颈动脉 / 腕部桡动脉）')}
+                  onClick={() =>
+                    onOrganClick?.(
+                      'blood',
+                      t('脉搏触摸点（颈动脉 / 腕部桡动脉）', 'Pulse Points (Carotid / Radial Artery)')
+                    )
+                  }
                   onMouseEnter={() => setHoveredId('pulse')}
                   onMouseLeave={() => setHoveredId(null)}
                   className="cursor-pointer"
@@ -207,9 +214,9 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
                     style={{ color: '#E11D48' }}
                   />
                   <line x1="466" y1="185" x2="368" y2="170" stroke="#E11D48" strokeWidth="3" />
-                  <rect x="218" y="150" width="150" height="36" rx="10" fill="#BE123C" />
-                  <text x="293" y="174" textAnchor="middle" fill="#FFFFFF" fontSize="17" fontWeight="bold">
-                    颈部脉搏点
+                  <rect x="200" y="150" width="168" height="36" rx="10" fill="#BE123C" />
+                  <text x="284" y="174" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 17 : 15} fontWeight="bold">
+                    {t('颈部脉搏点', 'Carotid Pulse')}
                   </text>
 
                   {/* Wrist Radial Pulse */}
@@ -225,9 +232,9 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
                     style={{ color: '#E11D48' }}
                   />
                   <line x1="330" y1="488" x2="255" y2="488" stroke="#E11D48" strokeWidth="3" />
-                  <rect x="105" y="470" width="150" height="36" rx="10" fill="#BE123C" />
-                  <text x="180" y="494" textAnchor="middle" fill="#FFFFFF" fontSize="17" fontWeight="bold">
-                    手腕脉搏点
+                  <rect x="88" y="470" width="167" height="36" rx="10" fill="#BE123C" />
+                  <text x="171" y="494" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 17 : 15} fontWeight="bold">
+                    {t('手腕脉搏点', 'Radial Pulse')}
                   </text>
                 </g>
               )}
@@ -271,7 +278,7 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
 
               {/* Thoracic Duct & Subclavian Vein Junction */}
               <g
-                onClick={() => onOrganClick?.('lymph', '胸导管汇入锁骨下静脉')}
+                onClick={() => onOrganClick?.('lymph', t('胸导管汇入锁骨下静脉', 'Thoracic Duct → Subclavian Vein'))}
                 onMouseEnter={() => setHoveredId('thoracic-duct')}
                 onMouseLeave={() => setHoveredId(null)}
                 className="cursor-pointer"
@@ -289,10 +296,10 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
                 />
                 {isThoracicDuct && (
                   <g>
-                    <line x1="548" y1="210" x2="628" y2="178" stroke="#0F766E" strokeWidth="3" />
-                    <rect x="628" y="156" width="218" height="40" rx="10" fill="#0F766E" />
-                    <text x="737" y="182" textAnchor="middle" fill="#FFFFFF" fontSize="17" fontWeight="bold">
-                      胸导管 → 锁骨下静脉
+                    <line x1="548" y1="210" x2="618" y2="178" stroke="#0F766E" strokeWidth="3" />
+                    <rect x="618" y="156" width={lang === 'zh' ? 218 : 285} height="40" rx="10" fill="#0F766E" />
+                    <text x={lang === 'zh' ? 727 : 760} y="182" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 17 : 15} fontWeight="bold">
+                      {t('胸导管 → 锁骨下静脉', 'Thoracic Duct → Subclavian Vein')}
                     </text>
                   </g>
                 )}
@@ -300,7 +307,7 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
 
               {/* Tonsils & Spleen */}
               <g
-                onClick={() => onOrganClick?.('lymph', '扁桃体与脾脏（免疫防御器官）')}
+                onClick={() => onOrganClick?.('lymph', t('扁桃体与脾脏（免疫防御器官）', 'Tonsils & Spleen (Immune Organs)'))}
                 onMouseEnter={() => setHoveredId('spleen')}
                 onMouseLeave={() => setHoveredId(null)}
                 className="cursor-pointer"
@@ -332,18 +339,18 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
                 {(isLymphOrgans || compact) && (
                   <>
                     <line x1="570" y1="356" x2="646" y2="356" stroke="#0F766E" strokeWidth="2.5" />
-                    <rect x="646" y="338" width="84" height="34" rx="8" fill="#0F766E" />
-                    <text x="688" y="361" textAnchor="middle" fill="#FFFFFF" fontSize="17" fontWeight="bold">
-                      脾脏
+                    <rect x="646" y="338" width={lang === 'zh' ? 84 : 104} height="34" rx="8" fill="#0F766E" />
+                    <text x={lang === 'zh' ? 688 : 698} y="361" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 17 : 16} fontWeight="bold">
+                      {t('脾脏', 'Spleen')}
                     </text>
                   </>
                 )}
                 {isLymphOrgans && (
                   <>
                     <line x1="530" y1="144" x2="640" y2="122" stroke="#0F766E" strokeWidth="2.5" />
-                    <rect x="640" y="104" width="102" height="34" rx="8" fill="#0F766E" />
-                    <text x="691" y="127" textAnchor="middle" fill="#FFFFFF" fontSize="17" fontWeight="bold">
-                      扁桃体
+                    <rect x="640" y="104" width={lang === 'zh' ? 102 : 112} height="34" rx="8" fill="#0F766E" />
+                    <text x={lang === 'zh' ? 691 : 696} y="127" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 17 : 16} fontWeight="bold">
+                      {t('扁桃体', 'Tonsils')}
                     </text>
                   </>
                 )}
@@ -356,7 +363,7 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
             <g>
               {/* Lungs */}
               <g
-                onClick={() => onOrganClick?.('excretion', '肺部（排出二氧化碳和水蒸气）')}
+                onClick={() => onOrganClick?.('excretion', t('肺部（排出二氧化碳和水蒸气）', 'Lungs (Excrete CO₂ & Water Vapour)'))}
                 onMouseEnter={() => setHoveredId('lungs')}
                 onMouseLeave={() => setHoveredId(null)}
                 className="cursor-pointer"
@@ -377,9 +384,9 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
                 {isLungsFocus && (
                   <>
                     <line x1="582" y1="255" x2="646" y2="232" stroke="#B45309" strokeWidth="2.5" />
-                    <rect x="646" y="212" width="194" height="38" rx="10" fill="#B45309" />
-                    <text x="743" y="237" textAnchor="middle" fill="#FFFFFF" fontSize="17" fontWeight="bold">
-                      肺：排 CO₂ 与水蒸气
+                    <rect x="646" y="212" width={lang === 'zh' ? 194 : 255} height="38" rx="10" fill="#B45309" />
+                    <text x={lang === 'zh' ? 743 : 773} y="237" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 17 : 15} fontWeight="bold">
+                      {t('肺：排 CO₂ 与水蒸气', 'Lungs: CO₂ & Water Vapour')}
                     </text>
                   </>
                 )}
@@ -387,7 +394,7 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
 
               {/* Liver & Gallbladder */}
               <g
-                onClick={() => onOrganClick?.('excretion', '肝脏与胆囊（处理胆红素并混入胆汁排出）')}
+                onClick={() => onOrganClick?.('excretion', t('肝脏与胆囊（处理胆红素并混入胆汁排出）', 'Liver & Gall Bladder (Bile Pigments)'))}
                 onMouseEnter={() => setHoveredId('liver')}
                 onMouseLeave={() => setHoveredId(null)}
                 className="cursor-pointer"
@@ -407,9 +414,9 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
                 {(isLiverFocus || compact) && (
                   <>
                     <line x1="426" y1="362" x2="352" y2="352" stroke="#92400E" strokeWidth="2.5" />
-                    <rect x="206" y="334" width="146" height="34" rx="8" fill="#92400E" />
-                    <text x="279" y="357" textAnchor="middle" fill="#FFFFFF" fontSize="17" fontWeight="bold">
-                      肝脏与胆囊
+                    <rect x={lang === 'zh' ? 206 : 162} y="334" width={lang === 'zh' ? 146 : 190} height="34" rx="8" fill="#92400E" />
+                    <text x={lang === 'zh' ? 279 : 257} y="357" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 17 : 15} fontWeight="bold">
+                      {t('肝脏与胆囊', 'Liver & Gall Bladder')}
                     </text>
                   </>
                 )}
@@ -417,7 +424,7 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
 
               {/* Urinary System: Kidneys, Ureters, Bladder, Urethra */}
               <g
-                onClick={() => onOrganClick?.('excretion', '泌尿系统（肾脏、输尿管、膀胱、尿道）')}
+                onClick={() => onOrganClick?.('excretion', t('泌尿系统（肾脏、输尿管、膀胱、尿道）', 'Urinary System (Kidneys, Ureters, Bladder, Urethra)'))}
                 onMouseEnter={() => setHoveredId('urinary')}
                 onMouseLeave={() => setHoveredId(null)}
                 className="cursor-pointer"
@@ -465,9 +472,9 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
                       </g>
                     ))}
                     <line x1="564" y1="490" x2="642" y2="490" stroke="#B45309" strokeWidth="2.5" />
-                    <rect x="642" y="470" width="212" height="38" rx="10" fill="#B45309" />
-                    <text x="748" y="495" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="bold">
-                      肾脏 → 输尿管 → 膀胱
+                    <rect x="642" y="470" width={lang === 'zh' ? 212 : 265} height="38" rx="10" fill="#B45309" />
+                    <text x={lang === 'zh' ? 748 : 774} y="495" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 16 : 15} fontWeight="bold">
+                      {t('肾脏 → 输尿管 → 膀胱', 'Kidneys → Ureters → Bladder')}
                     </text>
                   </>
                 )}
@@ -475,7 +482,7 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
 
               {/* Skin Sweat Gland Highlight */}
               <g
-                onClick={() => onOrganClick?.('excretion', '皮肤汗腺（分泌汗液及不出汗的蒸发）')}
+                onClick={() => onOrganClick?.('excretion', t('皮肤汗腺（分泌汗液及不出汗的蒸发）', 'Skin Sweat Glands (Sweating & Evaporation)'))}
                 onMouseEnter={() => setHoveredId('skin')}
                 onMouseLeave={() => setHoveredId(null)}
                 className="cursor-pointer"
@@ -493,9 +500,9 @@ export const HumanAnatomySVG: React.FC<HumanAnatomySVGProps> = ({
                   style={{ color: '#D97706' }}
                 />
                 <line x1="370" y1="312" x2="296" y2="290" stroke="#B45309" strokeWidth="2.5" />
-                <rect x="160" y="272" width="136" height="34" rx="8" fill="#B45309" />
-                <text x="228" y="295" textAnchor="middle" fill="#FFFFFF" fontSize="17" fontWeight="bold">
-                  皮肤汗腺
+                <rect x={lang === 'zh' ? 160 : 124} y="272" width={lang === 'zh' ? 136 : 172} height="34" rx="8" fill="#B45309" />
+                <text x={lang === 'zh' ? 228 : 210} y="295" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 17 : 15} fontWeight="bold">
+                  {t('皮肤汗腺', 'Skin Sweat Glands')}
                 </text>
               </g>
             </g>

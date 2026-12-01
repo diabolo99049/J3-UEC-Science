@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { PresentationProvider } from './context/PresentationContext';
+import { LanguageProvider } from './context/LanguageContext';
 import { TopBar } from './components/TopBar';
 import { HomeView } from './components/HomeView';
 import { HumanView } from './components/HumanView';
@@ -59,8 +60,10 @@ function AppContent() {
 
 export default function App() {
   return (
-    <PresentationProvider>
-      <AppContent />
-    </PresentationProvider>
+    <LanguageProvider>
+      <PresentationProvider>
+        <AppContent />
+      </PresentationProvider>
+    </LanguageProvider>
   );
 }

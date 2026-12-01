@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { PlantFocusPart } from '../../types';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface PlantAnatomySVGProps {
   mode: 'transport' | 'excretion';
@@ -13,6 +14,7 @@ export const PlantAnatomySVG: React.FC<PlantAnatomySVGProps> = ({
   onPartClick,
 }) => {
   const [hoveredPart, setHoveredPart] = useState<'leaf' | 'stem' | 'root' | null>(null);
+  const { lang, t } = useLanguage();
 
   const showWaterRise =
     mode === 'transport' &&
@@ -48,7 +50,7 @@ export const PlantAnatomySVG: React.FC<PlantAnatomySVGProps> = ({
       <div className="relative w-full aspect-square max-w-[540px] overflow-hidden rounded-2xl bg-white">
         <img
           src="./images/plant-whole.png"
-          alt="整株绿色被子植物解剖透视图"
+          alt={t('整株绿色被子植物解剖透视图', 'Whole flowering plant anatomy diagram')}
           className="absolute inset-0 h-full w-full object-contain mix-blend-multiply select-none pointer-events-none"
         />
 
@@ -56,7 +58,7 @@ export const PlantAnatomySVG: React.FC<PlantAnatomySVGProps> = ({
           viewBox="0 0 1000 1000"
           className="absolute inset-0 h-full w-full select-none"
           role="img"
-          aria-label="整株植物透视交互覆盖层"
+          aria-label={t('整株植物透视交互覆盖层', 'Whole-plant interactive SVG overlay')}
         >
           <defs>
             <filter id="plantGlow" x="-40%" y="-40%" width="180%" height="180%">
@@ -70,14 +72,14 @@ export const PlantAnatomySVG: React.FC<PlantAnatomySVGProps> = ({
 
           {/* Top-left Semantic Legend */}
           <g transform="translate(24, 24)">
-            <rect width="295" height="92" rx="16" fill="#FFFFFF" fillOpacity="0.94" stroke="#CBD5E1" strokeWidth="2" />
+            <rect width={lang === 'zh' ? 295 : 388} height="92" rx="16" fill="#FFFFFF" fillOpacity="0.94" stroke="#CBD5E1" strokeWidth="2" />
             <line x1="22" y1="32" x2="66" y2="32" stroke="#0284C7" strokeWidth="8" strokeLinecap="round" />
-            <text x="82" y="39" fill="#0F172A" fontSize="22" fontWeight="bold">
-              木质部（水/矿物质↑）
+            <text x="82" y="39" fill="#0F172A" fontSize={lang === 'zh' ? 22 : 17} fontWeight="bold">
+              {t('木质部（水/矿物质↑）', 'Xylem (Water & Minerals ↑)')}
             </text>
             <line x1="22" y1="68" x2="66" y2="68" stroke="#16A34A" strokeWidth="8" strokeLinecap="round" />
-            <text x="82" y="75" fill="#0F172A" fontSize="22" fontWeight="bold">
-              韧皮部（养分双向↕）
+            <text x="82" y="75" fill="#0F172A" fontSize={lang === 'zh' ? 22 : 17} fontWeight="bold">
+              {t('韧皮部（养分双向↕）', 'Phloem (Organic Nutrients ↕)')}
             </text>
           </g>
 
@@ -137,7 +139,15 @@ export const PlantAnatomySVG: React.FC<PlantAnatomySVGProps> = ({
 
           {/* LEAF HOTSPOT & TRANSPIRATION / GAS EXCHANGE */}
           <g
-            onClick={() => onPartClick?.('leaf', '叶片与气孔（光合作用制造养分、蒸腾拉力、气体与水分排出）')}
+            onClick={() =>
+              onPartClick?.(
+                'leaf',
+                t(
+                  '叶片与气孔（光合作用制造养分、蒸腾拉力、气体与水分排出）',
+                  'Leaves & Stomata (Photosynthesis, Transpiration Pull, Gas Exchange)'
+                )
+              )
+            }
             onMouseEnter={() => setHoveredPart('leaf')}
             onMouseLeave={() => setHoveredPart(null)}
             className="cursor-pointer"
@@ -166,9 +176,9 @@ export const PlantAnatomySVG: React.FC<PlantAnatomySVGProps> = ({
                   <circle cx="790" cy="210" r="6" fill="#38BDF8" />
                   <path d="M 775 250 L 775 168" stroke="#0284C7" strokeWidth="5" strokeLinecap="round" />
                 </g>
-                <rect x="652" y="102" width="290" height="44" rx="12" fill="#0284C7" />
-                <text x="797" y="131" textAnchor="middle" fill="#FFFFFF" fontSize="20" fontWeight="bold">
-                  气孔：蒸腾拉力 / 气体交换
+                <rect x={lang === 'zh' ? 652 : 624} y="102" width={lang === 'zh' ? 290 : 346} height="44" rx="12" fill="#0284C7" />
+                <text x={lang === 'zh' ? 797 : 797} y="131" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 20 : 17} fontWeight="bold">
+                  {t('气孔：蒸腾拉力 / 气体交换', 'Stomata: Transpiration / Gas Exchange')}
                 </text>
               </g>
             )}
@@ -176,7 +186,15 @@ export const PlantAnatomySVG: React.FC<PlantAnatomySVGProps> = ({
 
           {/* STEM HOTSPOT & CAPILLARY / LENTICEL */}
           <g
-            onClick={() => onPartClick?.('stem', '茎部（木质部导管向上运水、韧皮部筛管双向运养分、皮孔透气）')}
+            onClick={() =>
+              onPartClick?.(
+                'stem',
+                t(
+                  '茎部（木质部导管向上运水、韧皮部筛管双向运养分、皮孔透气）',
+                  'Stem (Xylem Water Flow, Phloem Translocation, Lenticels)'
+                )
+              )
+            }
             onMouseEnter={() => setHoveredPart('stem')}
             onMouseLeave={() => setHoveredPart(null)}
             className="cursor-pointer"
@@ -198,9 +216,9 @@ export const PlantAnatomySVG: React.FC<PlantAnatomySVGProps> = ({
               <g>
                 <ellipse cx="548" cy="545" rx="10" ry="18" fill="#F59E0B" stroke="#FFFFFF" strokeWidth="3" />
                 <line x1="562" y1="545" x2="646" y2="545" stroke="#16A34A" strokeWidth="3.5" />
-                <rect x="646" y="523" width="240" height="44" rx="12" fill="#16A34A" />
-                <text x="766" y="552" textAnchor="middle" fill="#FFFFFF" fontSize="20" fontWeight="bold">
-                  皮孔（茎表皮气体交换）
+                <rect x="646" y="523" width={lang === 'zh' ? 240 : 285} height="44" rx="12" fill="#16A34A" />
+                <text x={lang === 'zh' ? 766 : 788} y="552" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 20 : 17} fontWeight="bold">
+                  {t('皮孔（茎表皮气体交换）', 'Lenticels (Stem Gas Exchange)')}
                 </text>
               </g>
             )}
@@ -208,7 +226,12 @@ export const PlantAnatomySVG: React.FC<PlantAnatomySVGProps> = ({
 
           {/* ROOT HOTSPOT & ROOT PRESSURE / ROOT HAIR */}
           <g
-            onClick={() => onPartClick?.('root', '根部与根毛（吸收水分矿物质、根压、气体交换）')}
+            onClick={() =>
+              onPartClick?.(
+                'root',
+                t('根部与根毛（吸收水分矿物质、根压、气体交换）', 'Roots & Root Hairs (Osmosis, Root Pressure, Gas Exchange)')
+              )
+            }
             onMouseEnter={() => setHoveredPart('root')}
             onMouseLeave={() => setHoveredPart(null)}
             className="cursor-pointer"
@@ -228,9 +251,9 @@ export const PlantAnatomySVG: React.FC<PlantAnatomySVGProps> = ({
             />
             {showRootHighlight && (
               <g>
-                <rect x="655" y="720" width="295" height="44" rx="12" fill="#0369A1" />
-                <text x="802" y="749" textAnchor="middle" fill="#FFFFFF" fontSize="20" fontWeight="bold">
-                  根毛渗透吸水 → 产生根压
+                <rect x={lang === 'zh' ? 655 : 620} y="720" width={lang === 'zh' ? 295 : 340} height="44" rx="12" fill="#0369A1" />
+                <text x={lang === 'zh' ? 802 : 790} y="749" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 20 : 17} fontWeight="bold">
+                  {t('根毛渗透吸水 → 产生根压', 'Root Hairs: Osmosis → Root Pressure')}
                 </text>
               </g>
             )}
@@ -247,9 +270,9 @@ export const PlantAnatomySVG: React.FC<PlantAnatomySVGProps> = ({
                   strokeWidth="4"
                 />
               </g>
-              <rect x="24" y="600" width="290" height="44" rx="12" fill="#B45309" />
-              <text x="169" y="629" textAnchor="middle" fill="#FFFFFF" fontSize="20" fontWeight="bold">
-                落叶 / 树皮带走草酸盐结晶
+              <rect x="24" y="600" width={lang === 'zh' ? 290 : 340} height="44" rx="12" fill="#B45309" />
+              <text x={lang === 'zh' ? 169 : 194} y="629" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 20 : 16} fontWeight="bold">
+                {t('落叶 / 树皮带走草酸盐结晶', 'Shedding Leaves Removes Crystals')}
               </text>
             </g>
           )}
@@ -266,17 +289,17 @@ export const PlantAnatomySVG: React.FC<PlantAnatomySVGProps> = ({
                 style={{ color: '#D97706' }}
               />
               <line x1="418" y1="556" x2="324" y2="556" stroke="#B45309" strokeWidth="3.5" />
-              <rect x="34" y="534" width="290" height="44" rx="12" fill="#B45309" />
-              <text x="179" y="563" textAnchor="middle" fill="#FFFFFF" fontSize="20" fontWeight="bold">
-                分泌树脂（桃胶）/ 乳汁
+              <rect x="24" y="534" width={lang === 'zh' ? 300 : 300} height="44" rx="12" fill="#B45309" />
+              <text x="174" y="563" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 20 : 17} fontWeight="bold">
+                {t('分泌树脂（桃胶）/ 乳汁', 'Secretion of Resin / Latex')}
               </text>
 
               {/* Root secretion into soil */}
               <circle cx="315" cy="835" r="12" fill="#16A34A" className="animate-organ-glow" style={{ color: '#16A34A' }} />
               <circle cx="675" cy="842" r="12" fill="#16A34A" className="animate-organ-glow" style={{ color: '#16A34A' }} />
-              <rect x="650" y="874" width="276" height="44" rx="12" fill="#15803D" />
-              <text x="788" y="903" textAnchor="middle" fill="#FFFFFF" fontSize="20" fontWeight="bold">
-                根部分泌代谢物至土壤
+              <rect x={lang === 'zh' ? 650 : 620} y="874" width={lang === 'zh' ? 276 : 335} height="44" rx="12" fill="#15803D" />
+              <text x={lang === 'zh' ? 788 : 787} y="903" textAnchor="middle" fill="#FFFFFF" fontSize={lang === 'zh' ? 20 : 16} fontWeight="bold">
+                {t('根部分泌代谢物至土壤', 'Roots Secrete Wastes into Soil')}
               </text>
             </g>
           )}
