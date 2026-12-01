@@ -143,7 +143,7 @@ const StructuredAnswerView: React.FC<{
 
       {/* Body: Step-by-step Logic Breakdown OR Continuous Model Answer (both preserve <Kw> yellow highlight) */}
       {viewMode === 'logic' ? (
-        <div className="space-y-2.5 max-w-[720px]">
+        <div className="space-y-2.5 w-full">
           {structured.steps.map((step, idx) => (
             <div key={`${step.role}-${idx}`} className="flex items-start gap-2.5">
               <span
@@ -151,12 +151,12 @@ const StructuredAnswerView: React.FC<{
               >
                 {getStepLabel(step)}
               </span>
-              <div className="flex-1 text-[17px] leading-[1.6] text-slate-800">{step.text}</div>
+              <div className="flex-1 min-w-0 text-[17px] leading-[1.6] text-slate-800">{step.text}</div>
             </div>
           ))}
         </div>
       ) : (
-        <p className="max-w-[720px] text-[17px] leading-[1.6] text-slate-800">
+        <p className="w-full max-w-none text-[17px] leading-[1.6] text-slate-800">
           {structured.steps.map((step, idx) => (
             <React.Fragment key={`${step.role}-${idx}`}>
               {idx > 0 && (lang === 'zh' ? '' : ' ')}

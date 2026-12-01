@@ -31,14 +31,10 @@
     color: #0F172A;
   }
 
-  /* Educational readability: consistent 1.6 line-height, 1em paragraph spacing, 720px max reading measure */
+  /* Educational readability: consistent 1.6 line-height and 1em paragraph spacing, fluidly adapting to layout width */
   .teaching-step p,
   .teaching-step li {
     line-height: 1.6;
-  }
-
-  .teaching-step p {
-    max-width: 720px;
   }
 
   .teaching-step p + p {
